@@ -2,10 +2,16 @@
 \babel@toc {russian}{}\relax 
 \contentsline {section}{\numberline {1}Цель и содержание работы}{2}{section.1}%
 \contentsline {section}{\numberline {2}Теоретические сведения}{2}{section.2}%
-\contentsline {section}{\numberline {3}Исходные данные}{3}{section.3}%
-\contentsline {section}{\numberline {4}Описание разработанной программы}{3}{section.4}%
-\contentsline {section}{\numberline {5}Проверки входных данных}{4}{section.5}%
-\contentsline {section}{\numberline {6}Ход выполнения и результаты}{5}{section.6}%
-\contentsline {section}{\numberline {7}Тестирование}{6}{section.7}%
-\contentsline {section}{\numberline {8}Заключение}{6}{section.8}%
-\contentsline {section}{\numberline {A}Исходный код программы}{7}{appendix.A}%
+\contentsline {subsection}{\numberline {2.1}Свёрточные фильтры}{3}{subsection.2.1}%
+\contentsline {subsection}{\numberline {2.2}Фильтр Собеля}{3}{subsection.2.2}%
+\contentsline {section}{\numberline {3}Исходные данные}{4}{section.3}%
+\contentsline {section}{\numberline {4}Описание разработанных программ}{4}{section.4}%
+\contentsline {subsection}{\numberline {4.1}Вторая часть: фильтры OpenCV}{5}{subsection.4.1}%
+\contentsline {section}{\numberline {5}Проверки входных данных}{6}{section.5}%
+\contentsline {section}{\numberline {6}Ход выполнения и результаты}{6}{section.6}%
+\contentsline {subsection}{\numberline {6.1}Первая часть: ручной медианный фильтр}{6}{subsection.6.1}%
+\contentsline {subsection}{\numberline {6.2}Вторая часть: пять фильтров OpenCV}{7}{subsection.6.2}%
+\contentsline {section}{\numberline {7}Тестирование}{9}{section.7}%
+\contentsline {section}{\numberline {8}Заключение}{10}{section.8}%
+\contentsline {section}{\numberline {A}Исходный код программы}{10}{appendix.A}%
+\contentsline {section}{\numberline {B}Исходный код программы второй части}{23}{appendix.B}%

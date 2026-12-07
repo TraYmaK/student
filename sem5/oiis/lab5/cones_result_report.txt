@@ -1,0 +1,18 @@
+Stereoscopic processing report
+Left image:  cones_left.ppm (450x375)
+Right image: cones_right.ppm (450x375)
+SAD window: 7, maximum disparity: 64 px
+Alignment shift: 32 px (automatic, median disparity)
+
+Disparity (final map): valid 132285 of 168750 (78.4 %), min 0, max 64, mean 33.14, median 32.00, p5 19.00, p95 51.00 px
+
+Ground-truth comparison:
+  raw SAD: compared 163321, MAE 3.76 px, RMSE 9.76 px, <=1 px 73.52 %, <=2 px 76.78 %
+  after left-right check: compared 128497, MAE 1.05 px, RMSE 3.04 px, <=1 px 87.41 %, <=2 px 90.28 %
+  after median filter: compared 128497, MAE 1.01 px, RMSE 2.92 px, <=1 px 87.83 %, <=2 px 90.58 %
+
+Measurements at selected points (x, y):
+  (225, 200): disparity 29 px, relative distance 1.103 (median plane = 1.000), true 28.75 px
+  (210, 260): disparity 39 px, relative distance 0.821 (median plane = 1.000), true 39.75 px
+
+Elapsed time: 411.6 ms

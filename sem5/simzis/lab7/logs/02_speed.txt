@@ -1,0 +1,148 @@
+
+===== 2.1. Симметричные алгоритмы =====
+
+$ openssl speed -seconds 3 -evp aes-128-cbc
+Doing AES-128-CBC ops for 3s on 16 size blocks: 152467753 AES-128-CBC ops in 2.99s
+Doing AES-128-CBC ops for 3s on 64 size blocks: 95278872 AES-128-CBC ops in 2.99s
+Doing AES-128-CBC ops for 3s on 256 size blocks: 26931651 AES-128-CBC ops in 3.00s
+Doing AES-128-CBC ops for 3s on 1024 size blocks: 6898041 AES-128-CBC ops in 2.99s
+Doing AES-128-CBC ops for 3s on 8192 size blocks: 853143 AES-128-CBC ops in 2.99s
+Doing AES-128-CBC ops for 3s on 16384 size blocks: 370840 AES-128-CBC ops in 2.85s
+version: 4.0.3
+built on: Tue Sep 29 13:44:55 2026 UTC
+options: bn(64,64)
+compiler: clang -fPIC -arch arm64 -O3 -Wall -DL_ENDIAN -DOPENSSL_PIC -D_REENTRANT -DNDEBUG
+CPUINFO: OPENSSL_armcap=0x987d
+The 'numbers' are in 1000s of bytes per second processed.
+type             16 bytes     64 bytes    256 bytes   1024 bytes   8192 bytes  16384 bytes
+AES-128-CBC     815880.95k  2039413.98k  2298167.55k  2362406.01k  2337440.62k  2131874.58k
+
+$ openssl speed -seconds 3 -evp aes-256-cbc
+Doing AES-256-CBC ops for 3s on 16 size blocks: 231629134 AES-256-CBC ops in 3.00s
+Doing AES-256-CBC ops for 3s on 64 size blocks: 71007504 AES-256-CBC ops in 2.99s
+Doing AES-256-CBC ops for 3s on 256 size blocks: 18864630 AES-256-CBC ops in 2.99s
+Doing AES-256-CBC ops for 3s on 1024 size blocks: 4963642 AES-256-CBC ops in 3.00s
+Doing AES-256-CBC ops for 3s on 8192 size blocks: 643571 AES-256-CBC ops in 3.00s
+Doing AES-256-CBC ops for 3s on 16384 size blocks: 322727 AES-256-CBC ops in 2.99s
+version: 4.0.3
+built on: Tue Sep 29 13:44:55 2026 UTC
+options: bn(64,64)
+compiler: clang -fPIC -arch arm64 -O3 -Wall -DL_ENDIAN -DOPENSSL_PIC -D_REENTRANT -DNDEBUG
+CPUINFO: OPENSSL_armcap=0x987d
+The 'numbers' are in 1000s of bytes per second processed.
+type             16 bytes     64 bytes    256 bytes   1024 bytes   8192 bytes  16384 bytes
+AES-256-CBC    1235355.38k  1519893.06k  1615165.65k  1694256.47k  1757377.88k  1768414.44k
+
+$ openssl speed -seconds 3 -evp chacha20-poly1305
+Doing ChaCha20-Poly1305 ops for 3s on 16 size blocks: 95219149 ChaCha20-Poly1305 ops in 3.00s
+Doing ChaCha20-Poly1305 ops for 3s on 64 size blocks: 37807326 ChaCha20-Poly1305 ops in 3.00s
+Doing ChaCha20-Poly1305 ops for 3s on 256 size blocks: 17749823 ChaCha20-Poly1305 ops in 3.00s
+Doing ChaCha20-Poly1305 ops for 3s on 1024 size blocks: 6852286 ChaCha20-Poly1305 ops in 3.00s
+Doing ChaCha20-Poly1305 ops for 3s on 8192 size blocks: 854291 ChaCha20-Poly1305 ops in 3.00s
+Doing ChaCha20-Poly1305 ops for 3s on 16384 size blocks: 411646 ChaCha20-Poly1305 ops in 3.00s
+version: 4.0.3
+built on: Tue Sep 29 13:44:55 2026 UTC
+options: bn(64,64)
+compiler: clang -fPIC -arch arm64 -O3 -Wall -DL_ENDIAN -DOPENSSL_PIC -D_REENTRANT -DNDEBUG
+CPUINFO: OPENSSL_armcap=0x987d
+The 'numbers' are in 1000s of bytes per second processed.
+type             16 bytes     64 bytes    256 bytes   1024 bytes   8192 bytes  16384 bytes
+ChaCha20-Poly1305   507835.46k   806556.29k  1514651.56k  2338913.62k  2332783.96k  2248136.02k
+
+===== 2.2. Устаревшие алгоритмы (провайдер legacy) =====
+
+$ openssl speed -seconds 3 -provider legacy -provider default des-cbc
+Doing des-cbc ops for 3s on 16 size blocks: 20587647 des-cbc ops in 3.00s
+Doing des-cbc ops for 3s on 64 size blocks: 5201306 des-cbc ops in 2.99s
+Doing des-cbc ops for 3s on 256 size blocks: 1313398 des-cbc ops in 3.01s
+Doing des-cbc ops for 3s on 1024 size blocks: 328541 des-cbc ops in 2.99s
+Doing des-cbc ops for 3s on 8192 size blocks: 41148 des-cbc ops in 3.00s
+Doing des-cbc ops for 3s on 16384 size blocks: 20543 des-cbc ops in 2.99s
+version: 4.0.3
+built on: Tue Sep 29 13:44:55 2026 UTC
+options: bn(64,64)
+compiler: clang -fPIC -arch arm64 -O3 -Wall -DL_ENDIAN -DOPENSSL_PIC -D_REENTRANT -DNDEBUG
+CPUINFO: OPENSSL_armcap=0x987d
+The 'numbers' are in 1000s of bytes per second processed.
+type             16 bytes     64 bytes    256 bytes   1024 bytes   8192 bytes  16384 bytes
+des-cbc         109800.78k   111332.30k   111704.28k   112517.05k   112361.47k   112567.40k
+
+$ openssl speed -seconds 3 -provider legacy -provider default des-ede3
+Doing des-ede3 ops for 3s on 16 size blocks: 7896059 des-ede3 ops in 3.00s
+Doing des-ede3 ops for 3s on 64 size blocks: 1988211 des-ede3 ops in 2.99s
+Doing des-ede3 ops for 3s on 256 size blocks: 498115 des-ede3 ops in 3.00s
+Doing des-ede3 ops for 3s on 1024 size blocks: 125055 des-ede3 ops in 3.00s
+Doing des-ede3 ops for 3s on 8192 size blocks: 15415 des-ede3 ops in 2.98s
+Doing des-ede3 ops for 3s on 16384 size blocks: 7579 des-ede3 ops in 2.98s
+version: 4.0.3
+built on: Tue Sep 29 13:44:55 2026 UTC
+options: bn(64,64)
+compiler: clang -fPIC -arch arm64 -O3 -Wall -DL_ENDIAN -DOPENSSL_PIC -D_REENTRANT -DNDEBUG
+CPUINFO: OPENSSL_armcap=0x987d
+The 'numbers' are in 1000s of bytes per second processed.
+type             16 bytes     64 bytes    256 bytes   1024 bytes   8192 bytes  16384 bytes
+des-ede3         42112.31k    42557.02k    42505.81k    42685.44k    42375.73k    41669.24k
+
+===== 2.3. Хэш-функции =====
+
+$ openssl speed -seconds 3 md5 sha1 sha256 sha512
+Doing md5 ops for 3s on 16 size blocks: 22542364 md5 ops in 2.99s
+Doing md5 ops for 3s on 64 size blocks: 15410915 md5 ops in 2.98s
+Doing md5 ops for 3s on 256 size blocks: 6146530 md5 ops in 2.83s
+Doing md5 ops for 3s on 1024 size blocks: 2204889 md5 ops in 2.99s
+Doing md5 ops for 3s on 8192 size blocks: 305789 md5 ops in 2.99s
+Doing md5 ops for 3s on 16384 size blocks: 159753 md5 ops in 2.98s
+Doing sha1 ops for 3s on 16 size blocks: 32018266 sha1 ops in 3.00s
+Doing sha1 ops for 3s on 64 size blocks: 26527569 sha1 ops in 2.99s
+Doing sha1 ops for 3s on 256 size blocks: 15639301 sha1 ops in 2.86s
+Doing sha1 ops for 3s on 1024 size blocks: 7316556 sha1 ops in 2.99s
+Doing sha1 ops for 3s on 8192 size blocks: 1097117 sha1 ops in 2.99s
+Doing sha1 ops for 3s on 16384 size blocks: 556273 sha1 ops in 2.99s
+Doing sha256 ops for 3s on 16 size blocks: 34158703 sha256 ops in 3.00s
+Doing sha256 ops for 3s on 64 size blocks: 28971727 sha256 ops in 2.98s
+Doing sha256 ops for 3s on 256 size blocks: 19787833 sha256 ops in 2.99s
+Doing sha256 ops for 3s on 1024 size blocks: 7408035 sha256 ops in 2.99s
+Doing sha256 ops for 3s on 8192 size blocks: 1095209 sha256 ops in 2.99s
+Doing sha256 ops for 3s on 16384 size blocks: 554713 sha256 ops in 3.00s
+Doing sha512 ops for 3s on 16 size blocks: 22361319 sha512 ops in 2.98s
+Doing sha512 ops for 3s on 64 size blocks: 22055991 sha512 ops in 2.99s
+Doing sha512 ops for 3s on 256 size blocks: 11143193 sha512 ops in 2.99s
+Doing sha512 ops for 3s on 1024 size blocks: 4225158 sha512 ops in 2.99s
+Doing sha512 ops for 3s on 8192 size blocks: 643571 sha512 ops in 2.99s
+Doing sha512 ops for 3s on 16384 size blocks: 326761 sha512 ops in 2.99s
+version: 4.0.3
+built on: Tue Sep 29 13:44:55 2026 UTC
+options: bn(64,64)
+compiler: clang -fPIC -arch arm64 -O3 -Wall -DL_ENDIAN -DOPENSSL_PIC -D_REENTRANT -DNDEBUG
+CPUINFO: OPENSSL_armcap=0x987d
+The 'numbers' are in 1000s of bytes per second processed.
+type             16 bytes     64 bytes    256 bytes   1024 bytes   8192 bytes  16384 bytes
+md5             120628.03k   330972.67k   556011.19k   755119.18k   837800.50k   878319.85k
+sha1            170764.09k   567814.19k  1399881.49k  2505736.90k  3005880.42k  3048152.79k
+sha256          182179.75k   622211.59k  1694209.11k  2537066.17k  3000652.89k  3029472.60k
+sha512          120060.77k   472101.48k   954066.02k  1447010.63k  1763255.40k  1790519.14k
+
+===== 2.4. Асимметричный алгоритм RSA-2048 =====
+
+$ openssl speed -seconds 3 rsa2048
+Doing 2048 bits private rsa sign ops for 3s: 7100 2048 bits private RSA sign ops in 2.99s
+Doing 2048 bits public rsa verify ops for 3s: 272728 2048 bits public RSA verify ops in 2.98s
+Doing 2048 bits public rsa encrypt ops for 3s: 262995 2048 bits public RSA encrypt ops in 2.99s
+Doing 2048 bits private rsa decrypt ops for 3s: 7066 2048 bits private RSA decrypt ops in 2.99s
+Doing rsa2048 keygen ops for 3s: 98 rsa2048 KEM keygen ops in 3.00s
+Doing rsa2048 encaps ops for 3s: 248959 rsa2048 KEM encaps ops in 2.99s
+Doing rsa2048 decaps ops for 3s: 7124 rsa2048 KEM decaps ops in 2.99s
+Doing rsa2048 keygen ops for 3s: 95 rsa2048 signature keygen ops in 2.99s
+Doing rsa2048 signs ops for 3s: 7107 rsa2048 signature sign ops in 2.99s
+Doing rsa2048 verify ops for 3s: 273892 rsa2048 signature verify ops in 2.99s
+version: 4.0.3
+built on: Tue Sep 29 13:44:55 2026 UTC
+options: bn(64,64)
+compiler: clang -fPIC -arch arm64 -O3 -Wall -DL_ENDIAN -DOPENSSL_PIC -D_REENTRANT -DNDEBUG
+CPUINFO: OPENSSL_armcap=0x987d
+                   sign    verify    encrypt   decrypt   sign/s verify/s  encr./s  decr./s
+rsa  2048 bits 0.000421s 0.000011s 0.000011s 0.000423s   2374.6  91519.5  87958.2   2363.2
+                               keygen    encaps    decaps keygens/s  encaps/s  decaps/s
+                    rsa2048 0.030612s 0.000012s 0.000420s      32.7   83263.9    2382.6
+                               keygen     signs    verify keygens/s    sign/s  verify/s
+                    rsa2048 0.031474s 0.000421s 0.000011s      31.8    2376.9   91602.7

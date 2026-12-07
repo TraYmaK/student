@@ -1,0 +1,42 @@
+
+===== 4. Симметричное шифрование и расшифрование файлов =====
+
+--- 4.1. AES-128-CBC, файл sample1.txt ---
+$ openssl enc -aes-128-cbc -K $AES128_KEY -iv $IV16 -in files/sample1.txt -out encrypted/sample1.aes128.enc
+$ openssl enc -d -aes-128-cbc -K $AES128_KEY -iv $IV16 -in encrypted/sample1.aes128.enc -out encrypted/sample1.aes128.dec
+  проверка: содержимое совпадает (cmp: OK)
+
+--- 4.2. AES-256-CBC, файл sample2.txt ---
+$ openssl enc -aes-256-cbc -K $AES256_KEY -iv $IV16 -in files/sample2.txt -out encrypted/sample2.aes256.enc
+$ openssl enc -d -aes-256-cbc -K $AES256_KEY -iv $IV16 -in encrypted/sample2.aes256.enc -out encrypted/sample2.aes256.dec
+  проверка: содержимое совпадает (cmp: OK)
+
+--- 4.3. ChaCha20, файл sample1.txt ---
+$ openssl enc -chacha20 -K $AES256_KEY -iv $IV16 -in files/sample1.txt -out encrypted/sample1.chacha20.enc
+$ openssl enc -d -chacha20 -K $AES256_KEY -iv $IV16 -in encrypted/sample1.chacha20.enc -out encrypted/sample1.chacha20.dec
+  проверка: содержимое совпадает (cmp: OK)
+
+--- 4.4. 3DES (DES-EDE3-CBC), файл sample2.txt ---
+$ openssl enc -des-ede3-cbc -K $DES3_KEY -iv $IV8 -in files/sample2.txt -out encrypted/sample2.des3.enc
+$ openssl enc -d -des-ede3-cbc -K $DES3_KEY -iv $IV8 -in encrypted/sample2.des3.enc -out encrypted/sample2.des3.dec
+  проверка: содержимое совпадает (cmp: OK)
+
+--- 4.5. DES-CBC (провайдер legacy), файл sample1.txt ---
+$ openssl enc -des-cbc -provider legacy -provider default -K $DES_KEY -iv $IV8 -in files/sample1.txt -out encrypted/sample1.des.enc
+$ openssl enc -d -des-cbc -provider legacy -provider default -K $DES_KEY -iv $IV8 -in encrypted/sample1.des.enc -out encrypted/sample1.des.dec
+  проверка: содержимое совпадает (cmp: OK)
+
+--- 4.6. Размеры исходных и зашифрованных файлов ---
+$ ls -l files/sample1.txt files/sample2.txt encrypted/*.enc
+-rw-r--r--@ 1 jamesmaxwell  staff  448 Nov 18 16:49 encrypted/sample1.aes128.enc
+-rw-r--r--@ 1 jamesmaxwell  staff  445 Nov 18 16:49 encrypted/sample1.chacha20.enc
+-rw-r--r--@ 1 jamesmaxwell  staff  448 Nov 18 16:49 encrypted/sample1.des.enc
+-rw-r--r--@ 1 jamesmaxwell  staff  128 Nov 18 16:49 encrypted/sample2.aes256.enc
+-rw-r--r--@ 1 jamesmaxwell  staff  120 Nov 18 16:49 encrypted/sample2.des3.enc
+-rw-r--r--@ 1 jamesmaxwell  staff  445 Nov 18 16:46 files/sample1.txt
+-rw-r--r--@ 1 jamesmaxwell  staff  118 Nov 18 16:46 files/sample2.txt
+
+--- 4.7. Шифрование большого файла (64 МиБ), AES-256-CBC ---
+$ openssl enc -aes-256-cbc -K $AES256_KEY -iv $IV16 -in files/big.bin -out encrypted/big.aes256.enc
+$ openssl enc -d -aes-256-cbc -K $AES256_KEY -iv $IV16 -in encrypted/big.aes256.enc -out encrypted/big.aes256.dec
+  проверка: содержимое совпадает (cmp: OK)

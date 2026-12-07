@@ -332,7 +332,7 @@ void writePng(const Image& image, const string& filePath) {
 
 void printUsage(const char* programName) {
     cerr << "Usage: " << programName
-              << " <input.pgm|input.ppm> <output.pgm|output.ppm>\n";
+         << " <input.pgm|input.ppm> <output.pgm|output.ppm>\n";
 }
 
 }  // namespace

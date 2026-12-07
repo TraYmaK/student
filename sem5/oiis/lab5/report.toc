@@ -1,0 +1,23 @@
+\babel@toc {russian}{}\relax 
+\babel@toc {russian}{}\relax 
+\contentsline {section}{\numberline {1}Цель и содержание работы}{2}{section.1}%
+\contentsline {section}{\numberline {2}Теоретические сведения}{2}{section.2}%
+\contentsline {subsection}{\numberline {2.1}Стереопара, диспаратность и глубина}{2}{subsection.2.1}%
+\contentsline {subsection}{\numberline {2.2}Способы сепарации стереоизображений}{3}{subsection.2.2}%
+\contentsline {subsection}{\numberline {2.3}Анаглифические формулы}{4}{subsection.2.3}%
+\contentsline {subsection}{\numberline {2.4}Вычисление диспаратности}{5}{subsection.2.4}%
+\contentsline {section}{\numberline {3}Исходные данные}{6}{section.3}%
+\contentsline {section}{\numberline {4}Описание разработанной программы}{7}{section.4}%
+\contentsline {subsection}{\numberline {4.1}Алгоритм работы}{7}{subsection.4.1}%
+\contentsline {subsection}{\numberline {4.2}Сборка и запуск}{8}{subsection.4.2}%
+\contentsline {subsection}{\numberline {4.3}Выходные файлы}{9}{subsection.4.3}%
+\contentsline {subsection}{\numberline {4.4}Проверки входных данных}{9}{subsection.4.4}%
+\contentsline {section}{\numberline {5}Ход выполнения и результаты}{10}{section.5}%
+\contentsline {subsection}{\numberline {5.1}Исходные стереопары}{10}{subsection.5.1}%
+\contentsline {subsection}{\numberline {5.2}Анаглифические изображения}{11}{subsection.5.2}%
+\contentsline {subsection}{\numberline {5.3}Другие способы представления стереопары}{12}{subsection.5.3}%
+\contentsline {subsection}{\numberline {5.4}Карты диспаратности и оценка точности}{12}{subsection.5.4}%
+\contentsline {subsection}{\numberline {5.5}Измерения в выбранных точках}{15}{subsection.5.5}%
+\contentsline {section}{\numberline {6}Тестирование}{16}{section.6}%
+\contentsline {section}{\numberline {7}Заключение}{17}{section.7}%
+\contentsline {section}{\numberline {A}Исходный код программы}{18}{appendix.A}%

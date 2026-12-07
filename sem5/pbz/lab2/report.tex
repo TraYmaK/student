@@ -1,0 +1,587 @@
+\documentclass[a4paper,14pt,oneside]{extarticle}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T2A]{fontenc}
+\usepackage[english,russian]{babel}
+\usepackage[left=3cm,right=1.5cm,top=2cm,bottom=2cm]{geometry}
+\usepackage{setspace}
+\usepackage{amsmath}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{tabularx}
+\usepackage{graphicx}
+\usepackage{fvextra}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+
+\usetikzlibrary{positioning,arrows.meta,shapes.geometric}
+
+\setstretch{1.35}
+\setlength{\parindent}{1.25cm}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{3em}
+\addto\captionsrussian{
+  \renewcommand{\contentsname}{Содержание}
+  \renewcommand{\figurename}{Рисунок}
+  \renewcommand{\tablename}{Таблица}
+}
+
+\tikzset{
+  actor/.style={
+    draw, rounded corners=2pt, align=center, text width=2.8cm,
+    minimum height=0.9cm, fill=gray!8
+  },
+  usecase/.style={
+    draw, ellipse, align=center, text width=4.2cm,
+    minimum height=0.75cm, font=\footnotesize, fill=blue!5
+  },
+  entity/.style={
+    draw, rounded corners=2pt, align=left, text width=3.1cm,
+    inner sep=5pt, font=\small, fill=green!4
+  },
+  relation/.style={-{Latex[length=2mm]}, thick}
+}
+
+\begin{document}
+\selectlanguage{russian}
+
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\begin{center}
+\textbf{Министерство образования Республики Беларусь}\\
+\vspace{0.4cm}
+\textbf{Учреждение образования}\\
+\textbf{«Белорусский государственный университет}\\
+\textbf{информатики и радиоэлектроники»}\\
+\vspace{0.4cm}
+\textbf{Факультет информационных технологий и управления}\\
+\textbf{Кафедра интеллектуальных информационных технологий}\\
+\vspace{0.3cm}
+\textbf{Дисциплина: ПБЗ}
+
+\vfill
+
+\textbf{\Large ОТЧЁТ}\\
+\vspace{0.4cm}
+\textbf{\large по лабораторной работе № 2}\\
+\vspace{0.4cm}
+\textbf{\large «Приложения для работы с базами данных»}\\
+\vspace{0.3cm}
+\textbf{\large Вариант 24. «Делопроизводство»}
+
+\vfill
+
+\begin{flushright}
+\begin{minipage}{0.48\textwidth}
+Выполнил: Сечейко Н.В.\\
+\vspace{0.3cm}
+Проверил(а): \underline{\hspace{4cm}}
+\end{minipage}
+\end{flushright}
+
+\vfill
+
+\textbf{Минск}\\
+\textbf{2026}
+\end{center}
+\end{titlepage}
+
+\hypersetup{pageanchor=true}
+\pagenumbering{roman}
+\tableofcontents
+\clearpage
+\pagenumbering{arabic}
+
+\clearpage
+\section{Цель и содержание работы}
+
+Цель работы --- спроектировать базу данных и разработать приложение для
+регистрации деловой документации и контроля исполнения поручений.
+
+В соответствии с методическими указаниями отчёт должен включать:
+\begin{enumerate}
+\item постановку задачи и описание предметной области;
+\item концептуальную модель в виде диаграммы вариантов использования и её
+спецификаций;
+\item логическую ER-модель;
+\item физическую схему базы данных;
+\item тексты основных запросов и операций приложения с комментариями;
+\item описание основных окон приложения и использованных инструментов.
+\end{enumerate}
+
+Для разработки выбраны язык Python, графическая библиотека Tkinter и реляционная
+СУБД SQLite. Приложение выполняет регистрацию входящих, исходящих и внутренних
+документов, хранит связанные с ними поручения и позволяет контролировать сроки.
+
+\clearpage
+\section{Постановка задачи}
+
+\subsection{Описание предметной области}
+
+Система предназначена для сотрудников общего отдела предприятия. В ней
+регистрируются входящая, исходящая и внутренняя документация. Корреспондент
+документа может быть внутренним (подразделение или должностное лицо) либо внешним
+(организация, имеющая код и название).
+
+Для каждого документа фиксируются номер, название, тип, дата создания и дата
+регистрации. К документу может быть записана резолюция с текстом, автором и датой.
+Документ содержит одно или несколько поручений. Каждое поручение имеет код и
+название, одного ответственного исполнителя, срок и статус. Исполнение документа
+могут контролировать несколько сотрудников.
+
+В процессе работы срок поручения может быть перенесён, а исполнитель --- заменён.
+При каждом таком изменении система сохраняет старые и новые значения, дату и причину
+изменения. Поручение можно отметить выполненным. По указанной дате система формирует
+список документов с просроченными поручениями и уведомления о приближающихся сроках.
+
+\subsection{Функциональные требования}
+
+\begin{enumerate}
+\item Регистрация входящих, исходящих и внутренних документов.
+\item Хранение сведений о внутренних и внешних корреспондентах.
+\item Хранение сведений о сотрудниках: ФИО, должность, телефон и электронная почта.
+\item Фиксация резолюции и сотрудника, её автора.
+\item Добавление поручений к документам с назначением одного исполнителя и срока.
+\item Назначение контролёров исполнения документов.
+\item Перенос срока и назначение нового исполнителя с сохранением истории изменений.
+\item Просмотр документов, для которых срок одного или нескольких поручений истёк.
+\item Выдача уведомлений о приближающихся сроках с указанием документа, поручения и
+исполнителя.
+\end{enumerate}
+
+\subsection{Принятые допущения}
+
+\begin{enumerate}
+\item Даты вводятся в формате \texttt{ГГГГ-ММ-ДД}.
+\item Поручение считается просроченным, если его срок строго раньше даты отчёта, а
+статус поручения --- «В работе».
+\item В уведомления включаются незавершённые поручения со сроком строго позже даты
+отчёта и не позже даты «дата отчёта + N дней». Срок, наступающий в дату отчёта, не
+считается приближающимся.
+\item В разработанной версии у документа хранится одна резолюция. При необходимости
+модель можно расширить для хранения нескольких резолюций.
+\end{enumerate}
+
+\clearpage
+\section{Концептуальное проектирование}
+
+\subsection{Диаграмма вариантов использования}
+
+На диаграмме показаны основные роли и доступные им действия. Сотрудник общего отдела
+регистрирует документы, создаёт поручения и назначает ответственных. Исполнитель
+отмечает поручение выполненным. Сотрудник общего отдела и контролёр просматривают
+отчёты о сроках.
+
+\begin{figure}[ht]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[node distance=8mm and 12mm]
+  \draw[thick, rounded corners] (2.6,-7.2) rectangle (10.7,1.8);
+  \node[anchor=north west] at (2.8,1.7) {\textbf{Система делопроизводства}};
+
+  \node[actor] (clerk) at (0,-2.2) {Сотрудник общего отдела};
+  \node[actor] (executor) at (13,-5.8) {Исполнитель};
+  \node[actor] (controller) at (13,-4.4) {Контролёр};
+
+  \node[usecase] (register) at (6.6,0.5) {Регистрация документа};
+  \node[usecase] (task) at (6.6,-0.9) {Добавить поручение};
+  \node[usecase] (change) at (6.6,-2.3) {Изменить срок / исполнителя};
+  \node[usecase] (control) at (6.6,-3.7) {Назначить контролёра};
+  \node[usecase] (reports) at (6.6,-5.1) {Отчёты по срокам};
+  \node[usecase] (complete) at (6.6,-6.5) {Отметить выполнение};
+
+  \draw (clerk) -- (register);
+  \draw (clerk) -- (task);
+  \draw (clerk) -- (change);
+  \draw (clerk) -- (control);
+  \draw (clerk) -- (reports);
+  \draw (executor) -- (complete);
+  \draw (controller) -- (reports);
+\end{tikzpicture}%
+}
+\caption{Варианты использования системы}
+\end{figure}
+
+\subsection{Спецификации вариантов использования}
+
+\textbf{ВИ-1. Регистрация документа}
+
+\begin{itemize}
+\item Актор: сотрудник общего отдела.
+\item Предусловие: приложение запущено.
+\item Основной сценарий: актор вводит номер, название, тип документа, даты и
+корреспондента; при необходимости указывает резолюцию. Приложение проверяет данные и
+сохраняет запись документа.
+\item Результат: документ отображается в списке.
+\item Альтернативный сценарий: при некорректной дате, незаполненных обязательных
+полях или повторе номера документа того же типа выводится сообщение об ошибке, данные
+не сохраняются.
+\end{itemize}
+
+\textbf{ВИ-2. Добавление поручения}
+
+\begin{itemize}
+\item Актор: сотрудник общего отдела.
+\item Предусловие: в базе есть документ и хотя бы один сотрудник.
+\item Основной сценарий: актор выбирает документ и исполнителя, задаёт код, название
+и срок поручения.
+\item Результат: поручение сохраняется с одним ответственным исполнителем и
+отображается в списке.
+\end{itemize}
+
+\textbf{ВИ-3. Изменение срока или исполнителя}
+
+\begin{itemize}
+\item Актор: сотрудник общего отдела.
+\item Предусловие: в списке выбрано поручение.
+\item Основной сценарий: актор вводит новый срок, выбирает исполнителя и указывает
+причину изменения. Приложение сначала записывает старые и новые значения в журнал, а
+затем обновляет поручение.
+\item Результат: актуальные данные изменены; запись можно посмотреть в истории
+поручения.
+\end{itemize}
+
+\textbf{ВИ-4. Формирование отчёта}
+
+\begin{itemize}
+\item Актор: сотрудник общего отдела или контролёр.
+\item Основной сценарий: актор вводит дату отчёта и, для уведомления, количество
+дней. Система отбирает незавершённые поручения по сроку и показывает результат.
+\item Результат: пользователь видит документ, задачу, исполнителя, должность и срок.
+\end{itemize}
+
+\clearpage
+\section{Логическое проектирование}
+
+\subsection{ER-диаграмма}
+
+\begin{figure}[ht]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[every node/.style={font=\small}]
+  \tikzset{dbentity/.style={
+    draw, rounded corners=2pt, align=center, text width=3.0cm,
+    minimum height=0.9cm, fill=green!4, inner sep=4pt
+  }}
+  \node[dbentity] (corr) at (0,0) {Корреспондент};
+  \node[dbentity] (docs) at (4.5,0) {Документ};
+  \node[dbentity] (emps) at (9,0) {Сотрудник};
+  \node[dbentity] (controllers) at (13.5,0) {Контроль документа};
+  \node[dbentity] (tasks) at (0,-3.2) {Справочник задач};
+  \node[dbentity] (docTasks) at (4.5,-3.2) {Поручение документа};
+  \node[dbentity] (history) at (9,-3.2) {История изменений};
+
+  \draw[relation] (corr.east) -- node[above,font=\scriptsize] {1 : N} (docs.west);
+  \draw[relation] (docs.south) -- node[right,font=\scriptsize] {1 : N} (docTasks.north);
+  \draw[relation] (tasks.east) -- node[above,font=\scriptsize] {1 : N} (docTasks.west);
+  \draw[relation] (emps.south west) -- (docTasks.north east);
+  \draw[relation] (docTasks.east) -- node[above,font=\scriptsize] {1 : N} (history.west);
+  \draw[relation] (emps.east) -- node[above,font=\scriptsize] {1 : N} (controllers.west);
+  \draw[relation] (docs.north) -- ++(0,0.8) -| node[pos=0.82,above,font=\scriptsize] {контролёры} (controllers.north);
+  \draw[relation] (emps.west) -- (docs.east);
+\end{tikzpicture}%
+}
+\caption{Логическая модель базы данных}
+\end{figure}
+
+\subsection{Описание связей}
+
+Корреспондент может быть связан со многими документами, каждый документ имеет одного
+корреспондента. Документ содержит несколько поручений, а каждому поручению назначается
+один исполнитель. Справочник \texttt{TASKS} позволяет повторно использовать код и
+название задачи для разных документов.
+
+Документы и контролёры связаны отношением «многие ко многим», реализованным таблицей
+\texttt{DOCUMENT\_CONTROLLERS}. Каждое изменение срока или исполнителя поручения
+хранится отдельной записью \texttt{TASK\_CHANGE\_HISTORY}. Автор резолюции также
+ссылается на запись сотрудника.
+
+\clearpage
+\section{Физическое проектирование}
+
+Физическая база данных реализована в SQLite. Первичные ключи таблиц представлены
+полем \texttt{id}. Внешние ключи обеспечивают ссылочную целостность. Уникальными
+являются код задачи, код внешней организации и сочетание номера документа с его
+типом. Для статуса задачи и типа документа заданы ограничения допустимых значений.
+
+\small
+\begin{longtable}{|p{5.2cm}|p{9.5cm}|}
+\hline
+\textbf{Таблица} & \textbf{Назначение}\\
+\hline
+\endfirsthead
+\hline
+\textbf{Таблица} & \textbf{Назначение}\\
+\hline
+\endhead
+\texttt{employees} & Сотрудники, исполнители, авторы резолюций и контролёры.\\
+\hline
+\texttt{correspondents} & Внутренние и внешние корреспонденты.\\
+\hline
+\texttt{documents} & Регистрационные данные документов и сведения о резолюции.\\
+\hline
+\texttt{tasks} & Справочник кодов и наименований поручений.\\
+\hline
+\texttt{document\_tasks} & Поручения конкретных документов, исполнители, сроки и статусы.\\
+\hline
+\texttt{document\_controllers} & Связь документов с назначенными контролёрами.\\
+\hline
+\texttt{task\_change\_history} & История переносов срока и смены исполнителя.\\
+\hline
+\end{longtable}
+\normalsize
+
+Полный текст схемы данных приведён ниже. Комментарии в листинге поясняют назначение
+таблиц, ограничений и индексов.
+
+\VerbatimInput[fontsize=\footnotesize,breaklines=true]{app/schema.sql}
+
+\clearpage
+\section{Основные запросы и операции приложения}
+
+\subsection{Поиск документов с просроченными поручениями}
+
+Запрос возвращает одну строку на документ. Если у документа несколько просроченных
+поручений, их названия и исполнители объединяются в списки. Завершённые и отменённые
+поручения не включаются.
+
+\begin{Verbatim}[fontsize=\small,breaklines=true]
+-- Группировка по документу не даёт повторять документ в отчёте.
+SELECT d.number, d.title, d.document_type,
+       GROUP_CONCAT(t.name, '; ') AS overdue_tasks,
+       GROUP_CONCAT(e.surname || ' ' || e.first_name, '; ') AS executors,
+       GROUP_CONCAT(e.position, '; ') AS positions,
+       MIN(dt.due_on) AS earliest_due
+FROM document_tasks AS dt
+JOIN documents AS d ON d.id = dt.document_id
+JOIN tasks AS t ON t.id = dt.task_id
+JOIN employees AS e ON e.id = dt.executor_id
+WHERE dt.status = 'В работе'
+  AND dt.due_on < :report_date
+GROUP BY d.id, d.number, d.title, d.document_type
+ORDER BY earliest_due, d.number;
+\end{Verbatim}
+
+\subsection{Уведомления о приближающихся сроках}
+
+В запрос передаются дата отчёта и последний день уведомления. Условие нижней границы
+строгое: поручение со сроком в саму дату отчёта не считается приближающимся.
+
+\begin{Verbatim}[fontsize=\small,breaklines=true]
+-- Выбирает незавершённые поручения в заданном интервале дат.
+SELECT d.number, d.title, d.document_type, t.name AS task_name,
+       e.surname || ' ' || e.first_name || ' ' || e.patronymic AS executor,
+       e.position, dt.due_on
+FROM document_tasks AS dt
+JOIN documents AS d ON d.id = dt.document_id
+JOIN tasks AS t ON t.id = dt.task_id
+JOIN employees AS e ON e.id = dt.executor_id
+WHERE dt.status = 'В работе'
+  AND dt.due_on > :report_date
+  AND dt.due_on <= :last_notice_date
+ORDER BY dt.due_on, d.number;
+\end{Verbatim}
+
+\subsection{Изменение срока и исполнителя}
+
+Сохранение изменений выполняется в транзакции. Сначала записываются старый и новый
+сроки, старый и новый исполнители и причина; затем изменяется актуальная запись.
+Если операция не удаётся, SQLite откатывает транзакцию.
+
+\begin{Verbatim}[fontsize=\small,breaklines=true]
+-- Добавление записи аудита.
+INSERT INTO task_change_history
+    (document_task_id, change_reason, old_due_on, new_due_on,
+     old_executor_id, new_executor_id)
+VALUES
+    (:document_task_id, :reason, :old_due, :new_due,
+     :old_executor_id, :new_executor_id);
+
+-- Обновление актуального поручения.
+UPDATE document_tasks
+SET due_on = :new_due, executor_id = :new_executor_id
+WHERE id = :document_task_id;
+\end{Verbatim}
+
+Операция приложения выполняется в функции интерфейса \texttt{change\_task}. В
+упрощённом виде её логика представлена следующим фрагментом Python:
+
+\begin{Verbatim}[fontsize=\small,breaklines=true]
+# Читаем актуальные значения, чтобы записать их в историю.
+current = db.execute(
+    "SELECT due_on, executor_id FROM document_tasks WHERE id = ?",
+    (task_id,)
+).fetchone()
+
+# Сначала фиксируем причину и старые/новые значения.
+db.execute(
+    """INSERT INTO task_change_history
+       (document_task_id, change_reason, old_due_on, new_due_on,
+        old_executor_id, new_executor_id)
+       VALUES (?, ?, ?, ?, ?, ?)""",
+    (task_id, reason, current["due_on"], new_due,
+     current["executor_id"], new_executor_id)
+)
+
+# Затем сохраняем новый срок и нового исполнителя.
+db.execute(
+    "UPDATE document_tasks SET due_on = ?, executor_id = ? WHERE id = ?",
+    (new_due, new_executor_id, task_id)
+)
+\end{Verbatim}
+
+\subsection{Просмотр истории изменений}
+
+\begin{Verbatim}[fontsize=\small,breaklines=true]
+-- Выводит причину, дату и прежние/новые значения поручения.
+SELECT h.changed_on, h.change_reason, h.old_due_on, h.new_due_on,
+       old_e.surname || ' ' || old_e.first_name AS old_executor,
+       new_e.surname || ' ' || new_e.first_name AS new_executor
+FROM task_change_history AS h
+JOIN employees AS old_e ON old_e.id = h.old_executor_id
+JOIN employees AS new_e ON new_e.id = h.new_executor_id
+WHERE h.document_task_id = :document_task_id
+ORDER BY h.changed_on DESC, h.id DESC;
+\end{Verbatim}
+
+В SQLite нет хранимых процедур в том виде, в котором они реализуются в серверных
+СУБД. Операции приложения выполняются функциями Python с параметризованными SQL-
+запросами. Отдельные триггеры в работе не требуются: обновление поручения и запись
+истории выполняются в одной транзакции.
+
+\clearpage
+\section{Интерфейс приложения}
+
+Графический интерфейс построен на вкладках. На рисунке показана структура основных
+окон приложения; на каждой вкладке размещены соответствующие таблица данных и
+операции.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[font=\scriptsize]
+  \foreach \x/\y/\panelTitle in {0/0/Документы, 8/0/Поручения, 0/-4.2/Сотрудники, 8/-4.2/Отчёты} {
+    \draw[rounded corners=3pt,thick,fill=gray!3] (\x,\y) rectangle ++(7.2,-3.5);
+    \draw[fill=blue!8] (\x,\y) rectangle ++(7.2,-0.55);
+    \node[anchor=west,font=\bfseries] at (\x+0.25,\y-0.28) {\panelTitle};
+  }
+  \node[anchor=north west,align=left,text width=6.7cm,font=\tiny] at (0.25,-0.75) {
+    \textbf{Операции:} регистрация документа, назначение контролёра.\\[1mm]
+    Номер \quad Название \quad Тип\\
+    ВХ-001 \quad Предоставить сведения \quad Входящий\\
+    \rule{6.5cm}{0.3pt}\\
+    Дата создания \quad Дата регистрации\\
+    Корреспондент
+  };
+  \node[anchor=north west,align=left,text width=6.7cm,font=\tiny] at (8.25,-0.75) {
+    \textbf{Операции:} добавить поручение, изменить срок/исполнителя,
+    отметить выполнение, открыть историю.\\[1mm]
+    Документ \quad Поручение \quad Исполнитель \quad Срок\\
+    ВХ-001 \quad Подготовить ответ\\
+    Петрова А.С. \quad 07.12.2026
+  };
+  \node[anchor=north west,align=left,text width=6.7cm,font=\tiny] at (0.25,-4.95) {
+    \textbf{Операция:} добавить сотрудника.\\[1mm]
+    ФИО \quad Должность \quad Телефон\\
+    Иванов И.И. \quad Начальник отдела \quad +7 900...\\
+    ivanov@example.org\\
+    Петрова А.С. \quad Специалист \quad +7 900...\\
+    petrova@example.org
+  };
+  \node[anchor=north west,align=left,text width=6.7cm,font=\tiny] at (8.25,-4.95) {
+    \textbf{Операции:} выбрать дату и интервал уведомления.\\[1mm]
+    \textbf{Просроченные:} номер, название, тип, задачи.\\
+    \textbf{Уведомления:} задача, исполнитель, должность, срок.\\
+    Дата отчёта \quad Количество дней\\
+    Сформировать отчёт
+  };
+\end{tikzpicture}
+\caption{Структура вкладок приложения}
+\end{figure}
+
+\textbf{Вкладка «Документы».} Отображает номер, название, тип, даты создания и
+регистрации и корреспондента. Форма позволяет зарегистрировать документ и указать
+резолюцию.
+
+\textbf{Вкладка «Поручения».} Отображает документ, название поручения, исполнителя,
+срок и статус. Здесь создаются поручения, изменяются срок и исполнитель, отмечается
+выполнение и просматривается история изменений.
+
+\textbf{Вкладка «Сотрудники».} Показывает ФИО, должность, подразделение, телефон,
+электронную почту и признак контролёра. Предусмотрено добавление сотрудника.
+
+\textbf{Вкладка «Отчёты».} Позволяет задать дату и период уведомления, затем
+сформировать список документов с просроченными поручениями или список задач с
+приближающимся сроком.
+
+\clearpage
+\section{Тестирование}
+
+Для проверки создан набор автоматических функциональных тестов. Тесты работают на
+отдельной временной базе данных, поэтому не изменяют демонстрационную базу приложения.
+
+\begin{longtable}{|p{4.2cm}|p{8.8cm}|}
+\hline
+\textbf{Проверка} & \textbf{Ожидаемый результат}\\
+\hline
+\endfirsthead
+\hline
+\textbf{Проверка} & \textbf{Ожидаемый результат}\\
+\hline
+\endhead
+Инициализация SQLite & Создаются таблицы, тестовые записи и внешние ключи; проверка ссылочной целостности не находит ошибок.\\
+\hline
+Документы и сотрудники & Успешно добавляются внутренние и внешние документы разных типов, сотрудники и автор резолюции.\\
+\hline
+Контролёры & Сотрудник назначается контролёром выбранного документа.\\
+\hline
+Поручения & Создаётся поручение с одним исполнителем, сроком и кодом.\\
+\hline
+Изменение поручения & Новый срок и исполнитель сохраняются; прежние и новые значения попадают в историю.\\
+\hline
+Просроченные документы & Несколько просроченных поручений одного документа выводятся одной строкой документа.\\
+\hline
+Границы уведомлений & Срок после даты отчёта до даты отчёта + N включается; срок в саму дату и позже границы не включаются.\\
+\hline
+Выполненные поручения & Поручение со статусом «Выполнена» исключается из отчётов.\\
+\hline
+Ошибочные данные & Некорректная дата, отсутствующий автор и дубликат документа отклоняются; частичная запись откатывается.\\
+\hline
+\end{longtable}
+
+Для запуска тестов необходимо выполнить команду:
+
+\begin{Verbatim}[fontsize=\small]
+cd app
+python3 -m unittest discover -s tests -v
+\end{Verbatim}
+
+Итоговый результат тестирования: \textbf{4 теста выполнены успешно}. Дополнительно
+проверены создание всех четырёх вкладок и запуск цикла обработки событий Tkinter.
+Демонстрационная база содержит 3 сотрудников, 1 документ и 1 поручение; проверка
+\texttt{PRAGMA foreign\_key\_check} не выявляет нарушений.
+
+\clearpage
+\section{Инструментальные средства}
+
+\begin{itemize}
+\item Python 3 --- язык программирования приложения;
+\item Tkinter --- библиотека графического интерфейса;
+\item SQLite --- локальная реляционная СУБД;
+\item модуль Python \texttt{sqlite3} --- подключение и выполнение SQL-запросов;
+\item unittest --- автоматические проверки приложения и базы данных;
+\item LaTeX --- подготовка отчёта.
+\end{itemize}
+
+\clearpage
+\section{Заключение}
+
+В ходе лабораторной работы спроектирована и реализована система делопроизводства
+для варианта 24. Создана база данных, содержащая сведения о сотрудниках,
+корреспондентах, документах, поручениях, контролёрах и истории изменений.
+
+Реализованы регистрация документов, назначение исполнителей и контролёров, изменение
+сроков и ответственных с сохранением истории, а также формирование отчётов о
+просроченных и приближающихся сроках. Автоматические тесты подтвердили корректность
+основных сценариев и обработки ошибочных данных.
+
+\end{document}

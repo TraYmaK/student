@@ -1,0 +1,22 @@
+\babel@toc {russian}{}\relax 
+\babel@toc {russian}{}\relax 
+\contentsline {section}{\numberline {1}Цель и содержание работы}{2}{section.1}%
+\contentsline {section}{\numberline {2}Исходные данные и средства выполнения}{2}{section.2}%
+\contentsline {section}{\numberline {3}Теоретические сведения}{3}{section.3}%
+\contentsline {subsection}{\numberline {3.1}Симметричное шифрование}{3}{subsection.3.1}%
+\contentsline {subsection}{\numberline {3.2}Асимметричное шифрование}{4}{subsection.3.2}%
+\contentsline {subsection}{\numberline {3.3}Хэш-функции}{5}{subsection.3.3}%
+\contentsline {subsection}{\numberline {3.4}Сертификаты X.509}{5}{subsection.3.4}%
+\contentsline {subsection}{\numberline {3.5}Оценка производительности}{5}{subsection.3.5}%
+\contentsline {section}{\numberline {4}Установка и знакомство с возможностями OpenSSL}{6}{section.4}%
+\contentsline {section}{\numberline {5}Тестирование производительности}{7}{section.5}%
+\contentsline {section}{\numberline {6}Создание криптографических ключей}{8}{section.6}%
+\contentsline {section}{\numberline {7}Симметричное шифрование файлов}{9}{section.7}%
+\contentsline {section}{\numberline {8}Асимметричное шифрование}{10}{section.8}%
+\contentsline {section}{\numberline {9}Хэширование файлов}{12}{section.9}%
+\contentsline {section}{\numberline {10}Самоподписанный сертификат X.509}{13}{section.10}%
+\contentsline {section}{\numberline {11}Сравнительная оценка DES и AES, AES и RSA}{16}{section.11}%
+\contentsline {subsection}{\numberline {11.1}Сравнение DES и AES}{16}{subsection.11.1}%
+\contentsline {subsection}{\numberline {11.2}Сравнение AES и RSA}{17}{subsection.11.2}%
+\contentsline {section}{\numberline {12}Заключение}{18}{section.12}%
+\contentsline {section}{\numberline {A}Листинг программы замеров}{19}{appendix.A}%

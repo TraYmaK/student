@@ -1,0 +1,74 @@
+\begin{thebibliography}{1}
+\def\selectlanguageifdefined#1{
+\expandafter\ifx\csname date#1\endcsname\relax
+\else\language\csname l@#1\endcsname\fi}
+\ifx\undefined\url\def\url#1{{\small #1}}\else\fi
+\ifx\undefined\BibUrl\def\BibUrl#1{\url{#1}}\else\fi
+\ifx\undefined\BibAnnote\long\def\BibAnnote#1{}\else\fi
+\ifx\undefined\BibEmph\def\BibEmph#1{#1}\else\fi
+
+\bibitem{zotov2025}
+\selectlanguageifdefined{russian}
+\BibEmph{Zotov,~N.} {OSTIS Platform -- a Framework for Developing Intelligent
+  Agents Based on Semantic Networks}~/ N.~Zotov~// Открытые
+  семантические технологии проектирования
+  интеллектуальных систем (OSTIS-2025). ---
+\newblock Минск: БГУИР, 2025. ---
+\newblock {c.}~113--134.
+
+\bibitem{lewis2020rag}
+\selectlanguageifdefined{english}
+\BibEmph{Lewis,~Patrick}. {Retrieval-Augmented Generation for
+  Knowledge-Intensive NLP Tasks}. ---
+\newblock arXiv preprint arXiv:2005.11401. ---
+\newblock 2020.
+
+\bibitem{manning2008ir}
+\selectlanguageifdefined{english}
+\BibEmph{Manning,~Christopher~D.} {Introduction to Information Retrieval}~/
+  Christopher~D.~Manning, Prabhakar~Raghavan, Hinrich~Sch{\"u}tze. ---
+\newblock Cambridge~: Cambridge University Press, 2008.
+
+\bibitem{devlin2019bert}
+\selectlanguageifdefined{english}
+\BibEmph{Devlin,~Jacob}. {BERT: Pre-training of Deep Bidirectional Transformers
+  for Language Understanding}. ---
+\newblock arXiv preprint arXiv:1810.04805. ---
+\newblock 2019.
+
+\bibitem{kuznetsov2020db}
+\selectlanguageifdefined{russian}
+\BibEmph{Кузнецов,~С.~Д.} {Основы баз данных}~/
+  С.~Д.~Кузнецов. ---
+\newblock 2-е изд. {изд.} ---
+\newblock Москва~: Интернет-университет
+  информационных технологий (ИНТУИТ), 2020.
+
+\bibitem{reimers2019sbert}
+\selectlanguageifdefined{english}
+\BibEmph{Reimers,~Nils}. {Sentence-BERT: Sentence Embeddings using Siamese
+  BERT-Networks}~/ Nils~Reimers, Iryna~Gurevych~// Proceedings of the 2019
+  Conference on Empirical Methods in Natural Language Processing and the 9th
+  International Joint Conference on Natural Language Processing (EMNLP-IJCNLP).
+  ---
+\newblock Hong Kong, China: Association for Computational Linguistics, 2019.
+  ---
+\newblock Pp.~3982--3992.
+
+\bibitem{sedgewick2011algorithms}
+\selectlanguageifdefined{english}
+\BibEmph{Sedgewick,~Robert}. {Algorithms}~/ Robert~Sedgewick, Kevin~Wayne. ---
+\newblock 4 edition. ---
+\newblock Upper Saddle River~: Addison-Wesley Professional, 2011. ---
+\newblock 976~P.
+
+\bibitem{robertson2009bm25}
+\selectlanguageifdefined{english}
+\BibEmph{Robertson,~Stephen}. {The Probabilistic Relevance Framework: BM25 and
+  Beyond}~/ Stephen~Robertson, Hugo~Zaragoza~// \BibEmph{Foundations and Trends
+  in Information Retrieval}. ---
+\newblock 2009. ---
+\newblock Vol.~3, no.~4. ---
+\newblock Pp.~333--389.
+
+\end{thebibliography}

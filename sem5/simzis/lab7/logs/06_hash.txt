@@ -1,0 +1,46 @@
+
+===== 6. Хэширование файлов =====
+
+$ openssl dgst -md5 files/sample1.txt
+MD5(files/sample1.txt)= fc80ee0e7e333e58f84834cec2737026
+$ openssl dgst -sha1 files/sample1.txt
+SHA1(files/sample1.txt)= 4bb648a76946c3fdece85d222e72b538e45d3bbe
+$ openssl dgst -sha256 files/sample1.txt
+SHA2-256(files/sample1.txt)= b1ce32434aee1813dc7feb407b2309fda31b4c7bbb2b820a1438ffb30b58f776
+$ openssl dgst -sha512 files/sample1.txt
+SHA2-512(files/sample1.txt)= a54e47f42be8f3facf5157911c5dbbc7a3aa991fff913467cd02d472913bab6836007c3130c118d8ff55e7ead69c2ece004f7d5e98f55a0d98c422718c908d0c
+
+$ openssl dgst -md5 files/sample2.txt
+MD5(files/sample2.txt)= ee22c1aab9608e4afe10f8bec38fbb74
+$ openssl dgst -sha1 files/sample2.txt
+SHA1(files/sample2.txt)= b88e3b46e36a3852b4915f61b978bf752b13f54b
+$ openssl dgst -sha256 files/sample2.txt
+SHA2-256(files/sample2.txt)= ed639b3cd1155dd8601086df4b46952e0d9a7fd5e32a5ccb1e35c1b236b441ee
+$ openssl dgst -sha512 files/sample2.txt
+SHA2-512(files/sample2.txt)= 75106c7dcf3fc427537924a56283d13b4e0e2f2007943e8331d075d0d6486a59870c41591122514c4a974ee3a6aff9f8043d68c1027b8ede2e04051f982da634
+
+$ openssl dgst -md5 files/sample3.bin
+MD5(files/sample3.bin)= dcb5fa01cbea9542998fa7895888bb4b
+$ openssl dgst -sha1 files/sample3.bin
+SHA1(files/sample3.bin)= cac0a86d237017b742db0151989e329782a386c7
+$ openssl dgst -sha256 files/sample3.bin
+SHA2-256(files/sample3.bin)= 81d2e0277e02e82905a82544e0b46f944fbb644a2287c211b3eab305b42c81a9
+$ openssl dgst -sha512 files/sample3.bin
+SHA2-512(files/sample3.bin)= 5ed1d6c88d89344fe01b1c4e99f3c3ddf2fdb03e7e5af13132fd55f97fa3e73c331961399bd642ce6c96698e43727eab552ed318e1d613cf8ea12c4b6c3fa25e
+
+
+===== 6.4. Сравнение хэш-значений при повторном вычислении =====
+
+$ openssl dgst -sha256 files/sample1.txt (первый раз)
+SHA2-256(files/sample1.txt)= b1ce32434aee1813dc7feb407b2309fda31b4c7bbb2b820a1438ffb30b58f776
+$ openssl dgst -sha256 files/sample1.txt (повторно)
+SHA2-256(files/sample1.txt)= b1ce32434aee1813dc7feb407b2309fda31b4c7bbb2b820a1438ffb30b58f776
+
+$ cp files/sample1.txt /tmp/sample1_modified.txt; echo "лишняя строка" >> /tmp/sample1_modified.txt
+$ openssl dgst -sha256 /tmp/sample1_modified.txt
+SHA2-256(/tmp/sample1_modified.txt)= d2c1d73c18f0875f63b4ad22f7dcfbe1ce85cfb7360e9ccc2ae0b23bb8ac3bc3
+
+===== 6.5. HMAC-SHA256 для файла sample1.txt =====
+
+$ openssl dgst -sha256 -hmac "secret-key" files/sample1.txt
+HMAC-SHA2-256(files/sample1.txt)= fa1d3c02bba70221fbda67c8117d866865051177cf4d51f41cfbc57ed360b84d

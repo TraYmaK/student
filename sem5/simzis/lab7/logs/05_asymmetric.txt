@@ -1,0 +1,41 @@
+
+===== 5. Асимметричное шифрование =====
+
+--- 5.1. RSA-2048, режим PKCS#1 v1.5, файл block245.bin (245 байт) ---
+$ openssl pkeyutl -encrypt -in files/block245.bin -pubin -inkey keys/rsa2048_public.pem -pkeyopt rsa_padding_mode:pkcs1 -out encrypted/block245.rsa2048.enc
+$ openssl pkeyutl -decrypt -in encrypted/block245.rsa2048.enc -inkey keys/rsa2048_private.pem -pkeyopt rsa_padding_mode:pkcs1 -out encrypted/block245.rsa2048.dec
+  проверка: содержимое совпадает (cmp: OK)
+
+--- 5.2. RSA-2048, режим OAEP (SHA-256), файл sample2.txt (118 байт) ---
+$ openssl pkeyutl -encrypt -in files/sample2.txt -pubin -inkey keys/rsa2048_public.pem -pkeyopt rsa_padding_mode:oaep -pkeyopt rsa_oaep_md:sha256 -out encrypted/sample2.rsa2048oaep.enc
+$ openssl pkeyutl -decrypt -in encrypted/sample2.rsa2048oaep.enc -inkey keys/rsa2048_private.pem -pkeyopt rsa_padding_mode:oaep -pkeyopt rsa_oaep_md:sha256 -out encrypted/sample2.rsa2048oaep.dec
+  проверка: содержимое совпадает (cmp: OK)
+
+--- 5.3. RSA-4096, режим PKCS#1 v1.5, файл block245.bin ---
+$ openssl pkeyutl -encrypt -in files/block245.bin -pubin -inkey keys/rsa4096_public.pem -pkeyopt rsa_padding_mode:pkcs1 -out encrypted/block245.rsa4096.enc
+$ openssl pkeyutl -decrypt -in encrypted/block245.rsa4096.enc -inkey keys/rsa4096_private.pem -pkeyopt rsa_padding_mode:pkcs1 -out encrypted/block245.rsa4096.dec
+  проверка: содержимое совпадает (cmp: OK)
+
+--- 5.4. Гибридная схема: ECDH (P-256) + AES-256-CBC ---
+Сторона A (получатель) имеет ec_private.pem, сторона B (отправитель) --- ec_peer_private.pem
+$ openssl pkeyutl -derive -inkey keys/ec_private.pem -peerkey keys/ec_peer_public.pem -out keys/ecdh_secret_a.bin
+$ openssl pkeyutl -derive -inkey keys/ec_peer_private.pem -peerkey keys/ec_public.pem -out keys/ecdh_secret_b.bin
+  проверка: содержимое совпадает (cmp: OK)
+$ openssl dgst -sha256 -binary keys/ecdh_secret_a.bin > keys/ecdh_aes.key
+  сеансовый ключ AES-256 (SHA-256 от общего секрета): 34b43d27861b957406483d441f55679719ec7dd769a3b60854534f5600b95f60
+$ openssl enc -aes-256-cbc -K $ECDH_KEY -iv $IV16 -in files/sample2.txt -out encrypted/sample2.ecdh_aes.enc
+$ openssl enc -d -aes-256-cbc -K $ECDH_KEY -iv $IV16 -in encrypted/sample2.ecdh_aes.enc -out encrypted/sample2.ecdh_aes.dec
+  проверка: содержимое совпадает (cmp: OK)
+
+--- 5.5. Размеры блоков и зашифрованных файлов ---
+$ ls -l files/block245.bin files/sample2.txt encrypted/block245.*.enc encrypted/sample2.rsa2048oaep.enc
+-rw-r--r--@ 1 jamesmaxwell  staff  256 Nov 18 16:49 encrypted/block245.rsa2048.enc
+-rw-r--r--@ 1 jamesmaxwell  staff  512 Nov 18 16:49 encrypted/block245.rsa4096.enc
+-rw-r--r--@ 1 jamesmaxwell  staff  256 Nov 18 16:49 encrypted/sample2.rsa2048oaep.enc
+-rw-r--r--@ 1 jamesmaxwell  staff  245 Nov 18 16:46 files/block245.bin
+-rw-r--r--@ 1 jamesmaxwell  staff  118 Nov 18 16:46 files/sample2.txt
+
+--- 5.6. Попытка зашифровать файл, превышающий допустимый размер ---
+$ openssl pkeyutl -encrypt -in files/sample3.bin -pubin -inkey keys/rsa2048_public.pem -pkeyopt rsa_padding_mode:pkcs1 -out /dev/null
+Public Key operation error
+C0E017F601000000:error:0200006E:rsa routines:ossl_rsa_padding_add_PKCS1_type_2_ex:data too large for key size:crypto/rsa/rsa_pk1.c:132:

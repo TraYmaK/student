@@ -1,0 +1,19 @@
+\babel@toc {russian}{}\relax 
+\babel@toc {russian}{}\relax 
+\contentsline {section}{\numberline {1}Цель и содержание работы}{2}{section.1}%
+\contentsline {section}{\numberline {2}Теоретические сведения}{2}{section.2}%
+\contentsline {subsection}{\numberline {2.1}Яркость и контраст}{2}{subsection.2.1}%
+\contentsline {subsection}{\numberline {2.2}Гистограмма яркости}{3}{subsection.2.2}%
+\contentsline {subsection}{\numberline {2.3}Выравнивание гистограммы}{3}{subsection.2.3}%
+\contentsline {subsection}{\numberline {2.4}Обработка цветных изображений}{4}{subsection.2.4}%
+\contentsline {section}{\numberline {3}Исходные данные}{5}{section.3}%
+\contentsline {section}{\numberline {4}Описание разработанной программы}{5}{section.4}%
+\contentsline {subsection}{\numberline {4.1}Сборка и запуск}{6}{subsection.4.1}%
+\contentsline {section}{\numberline {5}Проверки входных данных}{7}{section.5}%
+\contentsline {section}{\numberline {6}Ход выполнения и результаты}{7}{section.6}%
+\contentsline {subsection}{\numberline {6.1}Выравнивание полутонового изображения}{7}{subsection.6.1}%
+\contentsline {subsection}{\numberline {6.2}Выравнивание цветного изображения}{9}{subsection.6.2}%
+\contentsline {subsection}{\numberline {6.3}Числовые характеристики}{10}{subsection.6.3}%
+\contentsline {section}{\numberline {7}Тестирование}{10}{section.7}%
+\contentsline {section}{\numberline {8}Заключение}{11}{section.8}%
+\contentsline {section}{\numberline {A}Исходный код программы}{12}{appendix.A}%

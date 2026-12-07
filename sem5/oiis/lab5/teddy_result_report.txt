@@ -1,0 +1,18 @@
+Stereoscopic processing report
+Left image:  teddy_left.ppm (450x375)
+Right image: teddy_right.ppm (450x375)
+SAD window: 7, maximum disparity: 64 px
+Alignment shift: 29 px (automatic, median disparity)
+
+Disparity (final map): valid 132467 of 168750 (78.5 %), min 0, max 64, mean 26.44, median 29.00, p5 15.00, p95 41.00 px
+
+Ground-truth comparison:
+  raw SAD: compared 165344, MAE 4.22 px, RMSE 9.53 px, <=1 px 70.14 %, <=2 px 73.86 %
+  after left-right check: compared 129891, MAE 1.43 px, RMSE 4.26 px, <=1 px 84.99 %, <=2 px 88.54 %
+  after median filter: compared 129891, MAE 1.40 px, RMSE 4.19 px, <=1 px 85.33 %, <=2 px 88.78 %
+
+Measurements at selected points (x, y):
+  (320, 80): disparity 22 px, relative distance 1.318 (median plane = 1.000), true 22.75 px
+  (150, 300): disparity 30 px, relative distance 0.967 (median plane = 1.000), true 30.75 px
+
+Elapsed time: 397.8 ms

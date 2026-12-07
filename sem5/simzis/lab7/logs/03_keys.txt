@@ -1,0 +1,51 @@
+
+===== 3. Создание криптографических ключей =====
+
+$ openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:2048 -out keys/rsa2048_private.pem
+  создан открытый ключ keys/rsa2048_public.pem
+$ openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:4096 -out keys/rsa4096_private.pem
+  создан открытый ключ keys/rsa4096_public.pem
+$ openssl genpkey -algorithm EC -pkeyopt ec_paramgen_curve:P-256 -out keys/ec_private.pem
+$ openssl genpkey -algorithm EC -pkeyopt ec_paramgen_curve:P-256 -out keys/ec_peer_private.pem
+$ openssl rand -hex 32 > keys/aes256.key
+$ openssl rand -hex 16 > keys/aes128.key
+$ openssl rand -hex 24 > keys/des3.key
+$ openssl rand -hex 8  > keys/des.key
+$ openssl rand -hex 16 > keys/iv16.hex
+$ openssl rand -hex 8  > keys/iv8.hex
+
+$ ls -l keys
+total 112
+-rw-r--r--@ 1 jamesmaxwell  staff    33 Nov 18 16:49 aes128.key
+-rw-r--r--@ 1 jamesmaxwell  staff    65 Nov 18 16:49 aes256.key
+-rw-r--r--@ 1 jamesmaxwell  staff    17 Nov 18 16:49 des.key
+-rw-r--r--@ 1 jamesmaxwell  staff    49 Nov 18 16:49 des3.key
+-rw-------@ 1 jamesmaxwell  staff   241 Nov 18 16:49 ec_peer_private.pem
+-rw-r--r--@ 1 jamesmaxwell  staff   178 Nov 18 16:49 ec_peer_public.pem
+-rw-------@ 1 jamesmaxwell  staff   241 Nov 18 16:49 ec_private.pem
+-rw-r--r--@ 1 jamesmaxwell  staff   178 Nov 18 16:49 ec_public.pem
+-rw-r--r--@ 1 jamesmaxwell  staff    33 Nov 18 16:49 iv16.hex
+-rw-r--r--@ 1 jamesmaxwell  staff    17 Nov 18 16:49 iv8.hex
+-rw-------@ 1 jamesmaxwell  staff  1704 Nov 18 16:49 rsa2048_private.pem
+-rw-r--r--@ 1 jamesmaxwell  staff   451 Nov 18 16:49 rsa2048_public.pem
+-rw-------@ 1 jamesmaxwell  staff  3268 Nov 18 16:49 rsa4096_private.pem
+-rw-r--r--@ 1 jamesmaxwell  staff   800 Nov 18 16:49 rsa4096_public.pem
+
+$ openssl pkey -in keys/rsa2048_private.pem -text -noout | head -n 3
+Private-Key: (2048 bit, 2 primes)
+modulus:
+    c4:ac:07:3d:b0:4c:02:96:68:e6:ca:85:b8:4a:dd:78:
+
+$ openssl pkey -in keys/ec_private.pem -text -noout
+Private-Key: (256 bit field, 128 bit security level)
+priv:
+    99:b5:12:0e:cd:0e:27:e2:d8:7c:c3:e5:23:36:8a:f8:
+    bd:7c:8e:b8:de:24:c8:f5:e2:b1:c5:75:9b:04:5a:f0
+pub:
+    04:98:70:12:2b:c3:a9:ca:6a:9f:3b:66:6d:c6:65:5f:
+    83:e3:be:fa:10:43:0f:a6:5c:24:f7:4e:fc:22:ad:46:
+    a6:07:a1:58:ee:90:8d:a6:4f:80:c3:9e:8d:4b:46:0d:
+    3f:8e:b1:8b:0b:b8:01:28:cc:2e:ff:aa:d4:ac:66:c8:
+    f5
+ASN1 OID: prime256v1
+NIST CURVE: P-256

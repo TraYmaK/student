@@ -1,0 +1,18 @@
+\babel@toc {russian}{}\relax 
+\babel@toc {russian}{}\relax 
+\contentsline {section}{\numberline {1}Цель и содержание работы}{2}{section.1}%
+\contentsline {section}{\numberline {2}Теоретические сведения}{2}{section.2}%
+\contentsline {subsection}{\numberline {2.1}Блочный шифр}{2}{subsection.2.1}%
+\contentsline {subsection}{\numberline {2.2}Режимы ECB, CBC и CTR}{3}{subsection.2.2}%
+\contentsline {subsection}{\numberline {2.3}Зачем смотреть на картинки}{4}{subsection.2.3}%
+\contentsline {section}{\numberline {3}Ход работы}{4}{section.3}%
+\contentsline {subsection}{\numberline {3.1}Рисунок}{4}{subsection.3.1}%
+\contentsline {subsection}{\numberline {3.2}Диаграмма}{9}{subsection.3.2}%
+\contentsline {subsection}{\numberline {3.3}Текстура}{12}{subsection.3.3}%
+\contentsline {subsection}{\numberline {3.4}Фото с малым числом деталей}{14}{subsection.3.4}%
+\contentsline {subsection}{\numberline {3.5}Фото с большим числом деталей}{16}{subsection.3.5}%
+\contentsline {section}{\numberline {4}Результаты и рекомендации}{19}{section.4}%
+\contentsline {subsection}{\numberline {4.1}Сводка по экспериментам}{19}{subsection.4.1}%
+\contentsline {subsection}{\numberline {4.2}Как размер блока влияет на вид}{19}{subsection.4.2}%
+\contentsline {subsection}{\numberline {4.3}Рекомендации}{19}{subsection.4.3}%
+\contentsline {section}{\numberline {5}Заключение}{20}{section.5}%

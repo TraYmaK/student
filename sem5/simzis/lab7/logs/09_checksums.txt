@@ -1,0 +1,29 @@
+
+===== 9. Контрольные суммы результатов =====
+
+big.bin                                       435cb1eebfa93fd3d18858a6f67bf0bc6d6077e7895efb2d90d898292a1ca266
+block245.bin                                  c87680151e4f7cf3da2c467f90d09e69a0da416f51614904ab8b053c095c2933
+sample1.txt                                   b1ce32434aee1813dc7feb407b2309fda31b4c7bbb2b820a1438ffb30b58f776
+sample2.txt                                   ed639b3cd1155dd8601086df4b46952e0d9a7fd5e32a5ccb1e35c1b236b441ee
+sample3.bin                                   81d2e0277e02e82905a82544e0b46f944fbb644a2287c211b3eab305b42c81a9
+bench.rsa.enc                                 01542ee19cb4eb11b3712eb53202f912bc227456a0ac39d47aa2b2b2b5fb3f20
+big.aes256.dec                                435cb1eebfa93fd3d18858a6f67bf0bc6d6077e7895efb2d90d898292a1ca266
+big.aes256.enc                                2aff00c87ffdbcbdfd41cbd8b64045dcfb293ca1bee04d87e4df41881629469c
+block245.rsa2048.dec                          c87680151e4f7cf3da2c467f90d09e69a0da416f51614904ab8b053c095c2933
+block245.rsa2048.enc                          7565cb5d2b053e6b9c12595f3968a583f95928e4ac87867e2963f9a043d12867
+block245.rsa4096.dec                          c87680151e4f7cf3da2c467f90d09e69a0da416f51614904ab8b053c095c2933
+block245.rsa4096.enc                          14bb5bc75734710125d80eda3ce53dd9611143431a511b0b7e6c1b7170072fbf
+sample1.aes128.dec                            b1ce32434aee1813dc7feb407b2309fda31b4c7bbb2b820a1438ffb30b58f776
+sample1.aes128.enc                            90a5bb982ba27d5802580bdf146dc5573988e75bc9989db8fbe59e9f7509b547
+sample1.chacha20.dec                          b1ce32434aee1813dc7feb407b2309fda31b4c7bbb2b820a1438ffb30b58f776
+sample1.chacha20.enc                          ba8f5611d957fe9d9d153e49a8b4d3e83f150ffebdb6b62afe7e915b44066cd9
+sample1.des.dec                               b1ce32434aee1813dc7feb407b2309fda31b4c7bbb2b820a1438ffb30b58f776
+sample1.des.enc                               c2b6a1364e9367367ec2b5df093ce2feb31c829cb2d9d01f163dcfecb3e7166d
+sample2.aes256.dec                            ed639b3cd1155dd8601086df4b46952e0d9a7fd5e32a5ccb1e35c1b236b441ee
+sample2.aes256.enc                            8a6573c4a9be43da6f9b2075bfd35ad31792a8d3f84903c93f4f60c0b9ce32ad
+sample2.des3.dec                              ed639b3cd1155dd8601086df4b46952e0d9a7fd5e32a5ccb1e35c1b236b441ee
+sample2.des3.enc                              b03030b3b9b0070343d4044ab8d9afaf2d7da1ccc9a2f0c2b2130f4e9dd4a861
+sample2.ecdh_aes.dec                          ed639b3cd1155dd8601086df4b46952e0d9a7fd5e32a5ccb1e35c1b236b441ee
+sample2.ecdh_aes.enc                          019a83cc25d69759b01e17d0fee05c122fcf0331cc1a32936630040523f43af4
+sample2.rsa2048oaep.dec                       ed639b3cd1155dd8601086df4b46952e0d9a7fd5e32a5ccb1e35c1b236b441ee
+sample2.rsa2048oaep.enc                       d260cefdb31be5df863ee1e1c79d416b5a2e8631d962594b832853307b6f71ef

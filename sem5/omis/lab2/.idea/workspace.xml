@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ChangeListManager">
+    <list default="true" id="803773bf-ed5f-4f9b-8757-4221aaa90ca7" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/../../../ostis/ostis-example-app" beforeDir="false" afterPath="$PROJECT_DIR$/../../../ostis/ostis-example-app" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../oiis/lab2/.idea/vcs.xml" beforeDir="false" afterPath="$PROJECT_DIR$/../../oiis/lab2/.idea/vcs.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../oiis/lab2/main.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/../../oiis/lab2/main.cpp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../oiis/lab2/real_image.pgm" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../oiis/lab2/real_image.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../oiis/lab2/real_image.ppm" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../oiis/lab2/real_image_grayscale.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../oiis/lab2/real_image_result_pgm.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../oiis/lab2/real_image_result_ppm.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../oiis/lab2/report.aux" beforeDir="false" afterPath="$PROJECT_DIR$/../../oiis/lab2/report.aux" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../oiis/lab2/report.log" beforeDir="false" afterPath="$PROJECT_DIR$/../../oiis/lab2/report.log" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../oiis/lab2/report.out" beforeDir="false" afterPath="$PROJECT_DIR$/../../oiis/lab2/report.out" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../oiis/lab2/report.pdf" beforeDir="false" afterPath="$PROJECT_DIR$/../../oiis/lab2/report.pdf" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../oiis/lab2/report.tex" beforeDir="false" afterPath="$PROJECT_DIR$/../../oiis/lab2/report.tex" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../oiis/lab2/report.toc" beforeDir="false" afterPath="$PROJECT_DIR$/../../oiis/lab2/report.toc" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../oiis/lab2/result.pgm" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../oiis/lab2/result.ppm" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../lab1/lab1.docx" beforeDir="false" afterPath="$PROJECT_DIR$/../lab1/lab1.docx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../pbz/lab1/1.4.sql" beforeDir="false" afterPath="$PROJECT_DIR$/../../pbz/lab1/1.4.sql" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../pbz/lab1/1.5.sql" beforeDir="false" afterPath="$PROJECT_DIR$/../../pbz/lab1/1.5.sql" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../pbz/lab1/1.7.sql" beforeDir="false" afterPath="$PROJECT_DIR$/../../pbz/lab1/1.7.sql" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../pbz/lab1/Task1.db" beforeDir="false" afterPath="$PROJECT_DIR$/../../pbz/lab1/Task1.db" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$/../../.." />
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 3,
+  &quot;fromUser&quot;: false
+}</component>
+  <component name="ProjectId" id="3MvAKkKVjowMWGMHZGR0xrCrTgo" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
+    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
+  }
+}</component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-python-sdk-b63d5a1f7c97-b61e75351b1f-com.jetbrains.pycharm.pro.sharedIndexes.bundled-PY-261.22158.340" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="803773bf-ed5f-4f9b-8757-4221aaa90ca7" name="Changes" comment="" />
+      <created>1796220608655</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1796220608655</updated>
+      <workItem from="1796220611986" duration="83000" />
+    </task>
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+</project>

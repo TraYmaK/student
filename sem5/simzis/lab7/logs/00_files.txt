@@ -1,0 +1,6 @@
+total 133144
+-rw-r--r--@ 1 jamesmaxwell  staff  67108864 Nov 18 16:46 big.bin
+-rw-r--r--@ 1 jamesmaxwell  staff       245 Nov 18 16:46 block245.bin
+-rw-r--r--@ 1 jamesmaxwell  staff       445 Nov 18 16:46 sample1.txt
+-rw-r--r--@ 1 jamesmaxwell  staff       118 Nov 18 16:46 sample2.txt
+-rw-r--r--@ 1 jamesmaxwell  staff   1048576 Nov 18 16:46 sample3.bin

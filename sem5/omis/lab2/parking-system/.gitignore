@@ -1,0 +1,23 @@
+# --- Python / backend ---
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+backend/parking.db
+backend/*.db
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# --- Node / frontend ---
+node_modules/
+dist/
+*.tsbuildinfo
+.env.local
+.env.*.local
+
+# --- Editors / OS ---
+.DS_Store
+.idea/
+.vscode/

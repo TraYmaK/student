@@ -1,0 +1,21 @@
+\babel@toc {russian}{}\relax 
+\babel@toc {russian}{}\relax 
+\contentsline {section}{\numberline {1}Цель и содержание работы}{2}{section.1}%
+\contentsline {section}{\numberline {2}Исходные данные}{2}{section.2}%
+\contentsline {section}{\numberline {3}Теоретические сведения}{3}{section.3}%
+\contentsline {subsection}{\numberline {3.1}Система RSA}{3}{subsection.3.1}%
+\contentsline {subsection}{\numberline {3.2}Шифрование и расшифрование}{4}{subsection.3.2}%
+\contentsline {subsection}{\numberline {3.3}Электронная цифровая подпись}{5}{subsection.3.3}%
+\contentsline {subsection}{\numberline {3.4}Метод последовательного возведения в квадрат и умножения}{6}{subsection.3.4}%
+\contentsline {subsection}{\numberline {3.5}Проверка простоты}{6}{subsection.3.5}%
+\contentsline {section}{\numberline {4}Описание разработанной программы}{7}{section.4}%
+\contentsline {subsection}{\numberline {4.1}Режимы работы}{7}{subsection.4.1}%
+\contentsline {subsection}{\numberline {4.2}Форматы файлов}{8}{subsection.4.2}%
+\contentsline {subsection}{\numberline {4.3}Основные функции}{9}{subsection.4.3}%
+\contentsline {section}{\numberline {5}Листинг программы}{9}{section.5}%
+\contentsline {section}{\numberline {6}Тестирование}{27}{section.6}%
+\contentsline {subsection}{\numberline {6.1}Проверка ключей}{27}{subsection.6.1}%
+\contentsline {subsection}{\numberline {6.2}Автоматическое тестирование}{28}{subsection.6.2}%
+\contentsline {subsection}{\numberline {6.3}Демонстрация файлового обмена}{29}{subsection.6.3}%
+\contentsline {section}{\numberline {7}Криптографическая стойкость и угрозы}{30}{section.7}%
+\contentsline {section}{\numberline {8}Заключение}{32}{section.8}%
