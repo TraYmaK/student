@@ -1,0 +1,920 @@
+\documentclass[a4paper,14pt,oneside]{extarticle}
+\usepackage[utf8]{inputenc}
+\usepackage[T2A]{fontenc}
+\usepackage[english,russian]{babel}
+\usepackage[left=3cm,right=1.5cm,top=2cm,bottom=2cm]{geometry}
+\usepackage{setspace}
+\usepackage{graphicx}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{fvextra}
+\usepackage[hidelinks]{hyperref}
+\setstretch{1.25}
+\setlength{\parindent}{1.25cm}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{3em}
+\addto\captionsrussian{\renewcommand{\contentsname}{Содержание}}
+\begin{document}
+\selectlanguage{russian}
+\pagenumbering{gobble}
+\begin{titlepage}
+\begin{center}
+\textbf{Министерство образования Республики Беларусь}\\
+\vspace{0.4cm}
+\textbf{Учреждение образования}\\
+\textbf{«Белорусский государственный университет}\\
+\textbf{информатики и радиоэлектроники»}\\
+\vspace{0.4cm}
+\textbf{Факультет информационных технологий и управления}\\
+\textbf{Кафедра интеллектуальных информационных технологий}\\
+\vspace{0.3cm}
+\textbf{Дисциплина: Проектирование баз знаний}
+\vfill
+\textbf{\Large ОТЧЁТ}\\
+\vspace{0.4cm}
+\textbf{\large по лабораторной работе № 3}\\
+\vspace{0.4cm}
+\textbf{\large «Графовые СУБД»}\\
+\vspace{0.4cm}
+\textbf{\large Вариант 24}
+\vfill
+\begin{flushright}
+\begin{minipage}{0.48\textwidth}
+Выполнил: Сечейко Н.В.\\
+\vspace{0.3cm}
+Проверил(а): \underline{\hspace{4cm}}
+\end{minipage}
+\end{flushright}
+\vfill
+\textbf{Минск}\\
+\textbf{2026}
+\end{center}
+\end{titlepage}
+\clearpage
+\pagenumbering{arabic}
+\tableofcontents
+\newpage
+\section{Словесное описание предметной области}
+Цель лабораторной работы --- получить практические навыки создания графовой
+базы данных и выполнения запросов на языке Cypher с использованием Neo4j.
+В качестве предметной области выбрано делопроизводство организации.
+
+База данных моделирует регистрацию документов, их происхождение, резолюции,
+поручения, исполнителей, контроль и перенос сроков. Идентификаторы сущностей
+хранятся как свойства-ключи вершин. Предметные атрибуты представлены
+отдельными вершинами \texttt{Attribute}, соединёнными с сущностями дугами
+\texttt{HAS\_ATTRIBUTE}; это соответствует рекомендации методических указаний
+явно представлять атрибуты графическими отношениями.
+
+\clearpage
+\section{Ход работы}
+\subsection{Инициализация}
+Работа выполнена в Neo4j 5.26.0 Community Edition, запущенной в Docker.
+Neo4j Browser доступен по адресу \texttt{http://localhost:7474}, Bolt ---
+\texttt{bolt://localhost:7687}. Сценарий \texttt{run\_lab.py} подключается к
+локальному HTTP transactional endpoint, выполняет 64 оператора начального
+наполнения, затем десять запросов и сохраняет выборки в
+\texttt{query\_results.json}. Запуск из корня репозитория:
+\begin{Verbatim}[fontsize=\small]
+cd sem5/pbz/lab3
+python3 run_lab.py
+\end{Verbatim}
+Пароль вводится интерактивно и в отчёт не включён.
+
+\subsection{Наполнение базы данных}
+После загрузки начальных данных и выполнения запросов граф содержит 108
+вершин и 118 ориентированных отношений. Из них 28 — предметные вершины,
+80 — вершины атрибутов; 80 связей \texttt{HAS\_ATTRIBUTE} присоединяют значения
+к предметным сущностям, остальные 38 связей описывают отношения предметной
+области. Запрос 10 сохраняет прежнего исполнителя и меняет назначение, поэтому
+в итоговом состоянии присутствует дополнительная связь истории.
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|c|>{\raggedright\arraybackslash}X|}
+\hline
+\textbf{Метка} & \textbf{Назначение} & \textbf{Количество} & \textbf{Ключ}\\ \hline
+\texttt{Department} & Подразделения организации & 3 & \texttt{code}\\ \hline
+\texttt{Employee} & Сотрудники и участники делопроизводства & 5 & \texttt{id}\\ \hline
+\texttt{ExternalOrg} & Внешние организации-корреспонденты & 2 & \texttt{code}\\ \hline
+\texttt{DocumentType} & Входящие, исходящие и внутренние документы & 3 & \texttt{code}\\ \hline
+\texttt{Document} & Зарегистрированные документы & 6 & \texttt{number}\\ \hline
+\texttt{Task} & Поручения по документам & 6 & \texttt{code}\\ \hline
+\texttt{Resolution} & Резолюции руководителя & 2 & \texttt{id}\\ \hline
+\texttt{DeadlineChange} & История изменения срока & 1 & \texttt{id}\\ \hline
+\texttt{Attribute} & Значения предметных атрибутов & 80 & \texttt{key, value}\\ \hline
+\end{tabularx}
+\end{center}
+
+\subsection{Состав данных}
+Подразделения: Общий отдел, Отдел кадров и Юридический отдел. Сотрудники:
+Сергей Иванов, Анна Петрова, Павел Сидоров, Мария Кузнецова и Елена Орлова.
+Внешние корреспонденты: ООО «Вектор» и АО «Техносервис». Типы документов:
+входящий, исходящий и внутренний.
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{|l|X|l|l|X|}
+\hline
+\textbf{Номер} & \textbf{Название документа} & \textbf{Тип} & \textbf{Создан / зарегистрирован} & \textbf{Основные связи}\\ \hline
+ВХ-101 & О предоставлении сведений & Входящий & 01.10 / 02.10.2026 & ООО «Вектор», поручение T-001\\ \hline
+ИСХ-205 & Ответ на запрос о поставках & Исходящий & 25.11 / 26.11.2026 & АО «Техносервис», поручение T-002\\ \hline
+ВН-033 & О проведении инвентаризации & Внутренний & 30.11 / 01.12.2026 & Общий отдел, поручение T-003\\ \hline
+ВХ-118 & О согласовании проекта договора & Входящий & 18.11 / 20.11.2026 & ООО «Вектор», T-004, резолюция R-002\\ \hline
+ИСХ-212 & Приглашение к переговорам & Исходящий & 30.11 / 01.12.2026 & ООО «Вектор», поручение T-005\\ \hline
+ВН-034 & О графике отпусков & Внутренний & 01.12 / 02.12.2026 & Отдел кадров, поручение T-006\\ \hline
+\end{tabularx}
+\end{center}
+
+\subsection{Сотрудники и поручения}
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\linewidth}{|l|l|X|l|l|}
+\hline
+\textbf{ID} & \textbf{Сотрудник} & \textbf{Должность} & \textbf{Телефон} & \textbf{Электронная почта}\\ \hline
+E01 & Сергей Иванов Петрович & Специалист общего отдела & +7-900-100-01-01 & ivanov@example.org\\ \hline
+E02 & Анна Петрова Игоревна & Главный специалист общего отдела & +7-900-100-01-02 & petrova@example.org\\ \hline
+E03 & Павел Сидоров Олегович & Юрисконсульт & +7-900-100-01-03 & sidorov@example.org\\ \hline
+E04 & Мария Кузнецова Викторовна & Начальник общего отдела & +7-900-100-01-04 & kuznetsova@example.org\\ \hline
+E05 & Елена Орлова Сергеевна & Специалист отдела кадров & +7-900-100-01-05 & orlova@example.org\\ \hline
+\end{tabularx}
+\end{center}
+
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\linewidth}{|l|X|l|l|X|}
+\hline
+\textbf{Код} & \textbf{Поручение} & \textbf{Срок} & \textbf{Статус} & \textbf{Исполнитель (исходный)}\\ \hline
+T-001 & Подготовить и направить запрошенные сведения & 2026-11-30 & В работе & Сергей Иванов\\ \hline
+T-002 & Подготовить ответ о сроках поставки & 2026-12-05 & В работе & Анна Петрова\\ \hline
+T-003 & Собрать сведения от подразделений & 2026-12-15 & В работе & Елена Орлова\\ \hline
+T-004 & Подготовить замечания к проекту договора & 2026-12-01 & В работе & Павел Сидоров\\ \hline
+T-005 & Согласовать дату переговоров & 2026-12-10 & В работе & Сергей Иванов\\ \hline
+T-006 & Подготовить проект графика отпусков & 2026-12-20 & В работе & Елена Орлова\\ \hline
+\end{tabularx}
+\end{center}
+
+Все документы находятся на контроле у Марии Кузнецовой. Резолюция R-001:
+«Подготовить сведения и направить ответ»; R-002: «Представить замечания к
+проекту». Автор обеих резолюций — Мария Кузнецова. Для T-003 запрос 10
+назначает Анну Петрову, сохраняя прежнего исполнителя в истории. Для T-004
+срок перенесён с 2026-11-28 на 2026-12-01 из-за ожидания дополнительных
+материалов.
+
+\subsection{Типы отношений}
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{|l|c|X|}
+\hline
+\textbf{Отношение} & \textbf{Кол-во} & \textbf{Смысл направления дуги}\\ \hline
+\texttt{HAS\_ATTRIBUTE} & 80 & Сущность $\rightarrow$ значение атрибута\\ \hline
+\texttt{HAS\_TYPE} & 6 & Документ $\rightarrow$ тип документа\\ \hline
+\texttt{FROM\_EXTERNAL} & 2 & Документ $\rightarrow$ внешняя организация-отправитель\\ \hline
+\texttt{TO\_EXTERNAL} & 2 & Документ $\rightarrow$ внешняя организация-получатель\\ \hline
+\texttt{FROM\_DEPARTMENT} & 2 & Документ $\rightarrow$ подразделение-источник\\ \hline
+\texttt{CREATED\_BY} & 2 & Документ $\rightarrow$ создавший сотрудник\\ \hline
+\texttt{HAS\_TASK} & 6 & Документ $\rightarrow$ поручение\\ \hline
+\texttt{ASSIGNED\_TO} & 6 & Поручение $\rightarrow$ назначенный исполнитель\\ \hline
+\texttt{CONTROLLED\_BY} & 6 & Документ $\rightarrow$ контролирующий сотрудник\\ \hline
+\texttt{HAS\_RESOLUTION} & 2 & Документ $\rightarrow$ резолюция\\ \hline
+\texttt{WRITTEN\_BY} & 2 & Резолюция $\rightarrow$ автор\\ \hline
+\texttt{HAS\_DEADLINE\_CHANGE} & 1 & Поручение $\rightarrow$ запись изменения срока\\ \hline
+\texttt{PREVIOUSLY\_ASSIGNED\_TO} & 1 & Поручение $\rightarrow$ сохранённый прежний исполнитель\\ \hline
+\end{tabularx}
+\end{center}
+
+\subsection{Графовая визуализация}
+На рисунке 1 показан граф предметных сущностей и их связей. Узлы
+\texttt{Attribute} намеренно исключены из этой визуализации, чтобы схема
+документооборота оставалась читаемой; полный состав БД и свойства видны на
+рисунке 2 и в таблицах выше.
+\begin{center}
+\includegraphics[width=0.98\linewidth,height=8cm,keepaspectratio]{\detokenize{screenshots/Screenshot 2026-12-07 at 06.02.46.png}}
+\refstepcounter{figure}\par\smallskip
+\textbf{Рис. \thefigure: Основные сущности и связи графа делопроизводства}
+\end{center}
+\begin{center}
+\includegraphics[height=11cm,keepaspectratio]{\detokenize{screenshots/Screenshot 2026-12-07 at 06.04.12.png}}
+\refstepcounter{figure}\par\smallskip
+\textbf{Рис. \thefigure: Database Information в Neo4j Browser}
+\end{center}
+
+Database Information показывает полный граф: 108 вершин и 118 отношений.
+Вершины: 28 предметных сущностей и 80 вершин \texttt{Attribute}. В таблице
+ключей свойств отображены \texttt{changedOn}, \texttt{code}, \texttt{created},
+\texttt{dueDate}, \texttt{email}, \texttt{id}, \texttt{key}, \texttt{name},
+\texttt{newDate}, \texttt{number}, \texttt{oldDate}, \texttt{patronymic},
+\texttt{phone}, \texttt{position}, \texttt{reason}, \texttt{registered},
+\texttt{status}, \texttt{surname}, \texttt{text}, \texttt{title} и
+\texttt{value}.
+
+\subsection{Сценарий наполнения базы}
+Ниже приведён использованный Cypher-сценарий создания вершин, атрибутов и
+отношений. Вершины атрибутов создаются для связей с конкретными сущностями,
+поэтому при совпадении значений атрибут может иметь отдельную вершину для
+каждой сущности.
+\begin{Verbatim}[fontsize=\scriptsize,breaklines=true,breakanywhere=true,frame=single]
+// ЛР №3, ПБЗ, вариант 24 — «Делопроизводство».
+// Значения предметных атрибутов вынесены в вершины Attribute и соединены
+// с сущностями дугами HAS_ATTRIBUTE — по рекомендации методички.
+// Даты ISO-формата хранятся как строки для совместимости версий Neo4j.
+
+// Сущности и идентификаторы
+MERGE (:Department {code: 'D-GEN'});
+MERGE (:Department {code: 'D-HR'});
+MERGE (:Department {code: 'D-LEGAL'});
+
+MERGE (:Employee {id: 'E01'});
+MERGE (:Employee {id: 'E02'});
+MERGE (:Employee {id: 'E03'});
+MERGE (:Employee {id: 'E04'});
+MERGE (:Employee {id: 'E05'});
+
+MERGE (:ExternalOrg {code: 'ORG-01'});
+MERGE (:ExternalOrg {code: 'ORG-02'});
+MERGE (:DocumentType {code: 'DT-IN'});
+MERGE (:DocumentType {code: 'DT-OUT'});
+MERGE (:DocumentType {code: 'DT-INTERNAL'});
+
+MERGE (:Document {number: 'ВХ-101'});
+MERGE (:Document {number: 'ИСХ-205'});
+MERGE (:Document {number: 'ВН-033'});
+MERGE (:Document {number: 'ВХ-118'});
+MERGE (:Document {number: 'ИСХ-212'});
+MERGE (:Document {number: 'ВН-034'});
+
+MERGE (:Task {code: 'T-001'});
+MERGE (:Task {code: 'T-002'});
+MERGE (:Task {code: 'T-003'});
+MERGE (:Task {code: 'T-004'});
+MERGE (:Task {code: 'T-005'});
+MERGE (:Task {code: 'T-006'});
+
+MERGE (:Resolution {id: 'R-001'});
+MERGE (:Resolution {id: 'R-002'});
+MERGE (:DeadlineChange {id: 'DC-001'});
+
+// Атрибуты подразделений, корреспондентов и типов документов
+MATCH (n:Department {code: 'D-GEN'})
+MERGE (n)-[:HAS_ATTRIBUTE]->(:Attribute {key: 'name', value: 'Общий отдел'});
+MATCH (n:Department {code: 'D-HR'})
+MERGE (n)-[:HAS_ATTRIBUTE]->(:Attribute {key: 'name', value: 'Отдел кадров'});
+MATCH (n:Department {code: 'D-LEGAL'})
+MERGE (n)-[:HAS_ATTRIBUTE]->(:Attribute {key: 'name', value: 'Юридический отдел'});
+
+MATCH (n:ExternalOrg {code: 'ORG-01'})
+MERGE (n)-[:HAS_ATTRIBUTE]->(:Attribute {key: 'name', value: 'ООО «Вектор»'});
+MATCH (n:ExternalOrg {code: 'ORG-02'})
+MERGE (n)-[:HAS_ATTRIBUTE]->(:Attribute {key: 'name', value: 'АО «Техносервис»'});
+
+MATCH (n:DocumentType {code: 'DT-IN'})
+MERGE (n)-[:HAS_ATTRIBUTE]->(:Attribute {key: 'name', value: 'Входящий'});
+MATCH (n:DocumentType {code: 'DT-OUT'})
+MERGE (n)-[:HAS_ATTRIBUTE]->(:Attribute {key: 'name', value: 'Исходящий'});
+MATCH (n:DocumentType {code: 'DT-INTERNAL'})
+MERGE (n)-[:HAS_ATTRIBUTE]->(:Attribute {key: 'name', value: 'Внутренний'});
+
+// Атрибуты сотрудников
+MATCH (n:Employee {id: 'E01'})
+MERGE (n)-[:HAS_ATTRIBUTE]->(:Attribute {key: 'surname', value: 'Иванов'})
+MERGE (n)-[:HAS_ATTRIBUTE]->(:Attribute {key: 'name', value: 'Сергей'})
+MERGE (n)-[:HAS_ATTRIBUTE]->(:Attribute {key: 'patronymic', value: 'Петрович'})
+MERGE (n)-[:HAS_ATTRIBUTE]->(:Attribute {key: 'position', value: 'Специалист общего отдела'})
+MERGE (n)-[:HAS_ATTRIBUTE]->(:Attribute {key: 'phone', value: '+7-900-100-01-01'})
+MERGE (n)-[:HAS_ATTRIBUTE]->(:Attribute {key: 'email', value: 'ivanov@example.org'});
+
+MATCH (n:Employee {id: 'E02'})
+MERGE (n)-[:HAS_ATTRIBUTE]->(:Attribute {key: 'surname', value: 'Петрова'})
+MERGE (n)-[:HAS_ATTRIBUTE]->(:Attribute {key: 'name', value: 'Анна'})
+MERGE (n)-[:HAS_ATTRIBUTE]->(:Attribute {key: 'patronymic', value: 'Игоревна'})
+MERGE (n)-[:HAS_ATTRIBUTE]->(:Attribute {key: 'position', value: 'Главный специалист общего отдела'})
+MERGE (n)-[:HAS_ATTRIBUTE]->(:Attribute {key: 'phone', value: '+7-900-100-01-02'})
+MERGE (n)-[:HAS_ATTRIBUTE]->(:Attribute {key: 'email', value: 'petrova@example.org'});
+
+MATCH (n:Employee {id: 'E03'})
+MERGE (n)-[:HAS_ATTRIBUTE]->(:Attribute {key: 'surname', value: 'Сидоров'})
+MERGE (n)-[:HAS_ATTRIBUTE]->(:Attribute {key: 'name', value: 'Павел'})
+MERGE (n)-[:HAS_ATTRIBUTE]->(:Attribute {key: 'patronymic', value: 'Олегович'})
+MERGE (n)-[:HAS_ATTRIBUTE]->(:Attribute {key: 'position', value: 'Юрисконсульт'})
+MERGE (n)-[:HAS_ATTRIBUTE]->(:Attribute {key: 'phone', value: '+7-900-100-01-03'})
+MERGE (n)-[:HAS_ATTRIBUTE]->(:Attribute {key: 'email', value: 'sidorov@example.org'});
+
+MATCH (n:Employee {id: 'E04'})
+MERGE (n)-[:HAS_ATTRIBUTE]->(:Attribute {key: 'surname', value: 'Кузнецова'})
+MERGE (n)-[:HAS_ATTRIBUTE]->(:Attribute {key: 'name', value: 'Мария'})
+MERGE (n)-[:HAS_ATTRIBUTE]->(:Attribute {key: 'patronymic', value: 'Викторовна'})
+MERGE (n)-[:HAS_ATTRIBUTE]->(:Attribute {key: 'position', value: 'Начальник общего отдела'})
+MERGE (n)-[:HAS_ATTRIBUTE]->(:Attribute {key: 'phone', value: '+7-900-100-01-04'})
+MERGE (n)-[:HAS_ATTRIBUTE]->(:Attribute {key: 'email', value: 'kuznetsova@example.org'});
+
+MATCH (n:Employee {id: 'E05'})
+MERGE (n)-[:HAS_ATTRIBUTE]->(:Attribute {key: 'surname', value: 'Орлова'})
+MERGE (n)-[:HAS_ATTRIBUTE]->(:Attribute {key: 'name', value: 'Елена'})
+MERGE (n)-[:HAS_ATTRIBUTE]->(:Attribute {key: 'patronymic', value: 'Сергеевна'})
+MERGE (n)-[:HAS_ATTRIBUTE]->(:Attribute {key: 'position', value: 'Специалист отдела кадров'})
+MERGE (n)-[:HAS_ATTRIBUTE]->(:Attribute {key: 'phone', value: '+7-900-100-01-05'})
+MERGE (n)-[:HAS_ATTRIBUTE]->(:Attribute {key: 'email', value: 'orlova@example.org'});
+
+// Атрибуты документов: название, дата создания, дата регистрации
+MATCH (n:Document {number: 'ВХ-101'})
+MERGE (n)-[:HAS_ATTRIBUTE]->(:Attribute {key: 'title', value: 'О предоставлении сведений'})
+MERGE (n)-[:HAS_ATTRIBUTE]->(:Attribute {key: 'created', value: '2026-10-01'})
+MERGE (n)-[:HAS_ATTRIBUTE]->(:Attribute {key: 'registered', value: '2026-10-02'});
+
+MATCH (n:Document {number: 'ИСХ-205'})
+MERGE (n)-[:HAS_ATTRIBUTE]->(:Attribute {key: 'title', value: 'Ответ на запрос о поставках'})
+MERGE (n)-[:HAS_ATTRIBUTE]->(:Attribute {key: 'created', value: '2026-11-25'})
+MERGE (n)-[:HAS_ATTRIBUTE]->(:Attribute {key: 'registered', value: '2026-11-26'});
+
+MATCH (n:Document {number: 'ВН-033'})
+MERGE (n)-[:HAS_ATTRIBUTE]->(:Attribute {key: 'title', value: 'О проведении инвентаризации'})
+MERGE (n)-[:HAS_ATTRIBUTE]->(:Attribute {key: 'created', value: '2026-11-30'})
+MERGE (n)-[:HAS_ATTRIBUTE]->(:Attribute {key: 'registered', value: '2026-12-01'});
+
+MATCH (n:Document {number: 'ВХ-118'})
+MERGE (n)-[:HAS_ATTRIBUTE]->(:Attribute {key: 'title', value: 'О согласовании проекта договора'})
+MERGE (n)-[:HAS_ATTRIBUTE]->(:Attribute {key: 'created', value: '2026-11-18'})
+MERGE (n)-[:HAS_ATTRIBUTE]->(:Attribute {key: 'registered', value: '2026-11-20'});
+
+MATCH (n:Document {number: 'ИСХ-212'})
+MERGE (n)-[:HAS_ATTRIBUTE]->(:Attribute {key: 'title', value: 'Приглашение к переговорам'})
+MERGE (n)-[:HAS_ATTRIBUTE]->(:Attribute {key: 'created', value: '2026-11-30'})
+MERGE (n)-[:HAS_ATTRIBUTE]->(:Attribute {key: 'registered', value: '2026-12-01'});
+
+MATCH (n:Document {number: 'ВН-034'})
+MERGE (n)-[:HAS_ATTRIBUTE]->(:Attribute {key: 'title', value: 'О графике отпусков'})
+MERGE (n)-[:HAS_ATTRIBUTE]->(:Attribute {key: 'created', value: '2026-12-01'})
+MERGE (n)-[:HAS_ATTRIBUTE]->(:Attribute {key: 'registered', value: '2026-12-02'});
+
+// Атрибуты поручений: название, срок, статус
+MATCH (n:Task {code: 'T-001'})
+MERGE (n)-[:HAS_ATTRIBUTE]->(:Attribute {key: 'title', value: 'Подготовить и направить запрошенные сведения'})
+MERGE (n)-[:HAS_ATTRIBUTE]->(:Attribute {key: 'dueDate', value: '2026-11-30'})
+MERGE (n)-[:HAS_ATTRIBUTE]->(:Attribute {key: 'status', value: 'В работе'});
+
+MATCH (n:Task {code: 'T-002'})
+MERGE (n)-[:HAS_ATTRIBUTE]->(:Attribute {key: 'title', value: 'Подготовить ответ о сроках поставки'})
+MERGE (n)-[:HAS_ATTRIBUTE]->(:Attribute {key: 'dueDate', value: '2026-12-05'})
+MERGE (n)-[:HAS_ATTRIBUTE]->(:Attribute {key: 'status', value: 'В работе'});
+
+MATCH (n:Task {code: 'T-003'})
+MERGE (n)-[:HAS_ATTRIBUTE]->(:Attribute {key: 'title', value: 'Собрать сведения от подразделений'})
+MERGE (n)-[:HAS_ATTRIBUTE]->(:Attribute {key: 'dueDate', value: '2026-12-15'})
+MERGE (n)-[:HAS_ATTRIBUTE]->(:Attribute {key: 'status', value: 'В работе'});
+
+MATCH (n:Task {code: 'T-004'})
+MERGE (n)-[:HAS_ATTRIBUTE]->(:Attribute {key: 'title', value: 'Подготовить замечания к проекту договора'})
+MERGE (n)-[:HAS_ATTRIBUTE]->(:Attribute {key: 'dueDate', value: '2026-12-01'})
+MERGE (n)-[:HAS_ATTRIBUTE]->(:Attribute {key: 'status', value: 'В работе'});
+
+MATCH (n:Task {code: 'T-005'})
+MERGE (n)-[:HAS_ATTRIBUTE]->(:Attribute {key: 'title', value: 'Согласовать дату переговоров'})
+MERGE (n)-[:HAS_ATTRIBUTE]->(:Attribute {key: 'dueDate', value: '2026-12-10'})
+MERGE (n)-[:HAS_ATTRIBUTE]->(:Attribute {key: 'status', value: 'В работе'});
+
+MATCH (n:Task {code: 'T-006'})
+MERGE (n)-[:HAS_ATTRIBUTE]->(:Attribute {key: 'title', value: 'Подготовить проект графика отпусков'})
+MERGE (n)-[:HAS_ATTRIBUTE]->(:Attribute {key: 'dueDate', value: '2026-12-20'})
+MERGE (n)-[:HAS_ATTRIBUTE]->(:Attribute {key: 'status', value: 'В работе'});
+
+// Атрибуты резолюций и изменения срока
+MATCH (n:Resolution {id: 'R-001'})
+MERGE (n)-[:HAS_ATTRIBUTE]->(:Attribute {key: 'text', value: 'Подготовить сведения и направить ответ'});
+MATCH (n:Resolution {id: 'R-002'})
+MERGE (n)-[:HAS_ATTRIBUTE]->(:Attribute {key: 'text', value: 'Представить замечания к проекту'});
+
+MATCH (n:DeadlineChange {id: 'DC-001'})
+MERGE (n)-[:HAS_ATTRIBUTE]->(:Attribute {key: 'oldDate', value: '2026-11-28'})
+MERGE (n)-[:HAS_ATTRIBUTE]->(:Attribute {key: 'newDate', value: '2026-12-01'})
+MERGE (n)-[:HAS_ATTRIBUTE]->(:Attribute {key: 'changedOn', value: '2026-11-25'})
+MERGE (n)-[:HAS_ATTRIBUTE]->(:Attribute {key: 'reason', value: 'Ожидание дополнительных материалов'});
+
+// При повторном наполнении восстанавливаем тестовое начальное назначение T-003.
+MATCH (t:Task {code: 'T-003'})
+OPTIONAL MATCH (t)-[old:ASSIGNED_TO]->()
+WITH old
+WHERE old IS NOT NULL
+DELETE old;
+MATCH (t:Task {code: 'T-003'})-[old:PREVIOUSLY_ASSIGNED_TO]->()
+DELETE old;
+
+// Связи предметной области
+MATCH (d:Document {number: 'ВХ-101'}), (ty:DocumentType {code: 'DT-IN'}),
+      (org:ExternalOrg {code: 'ORG-01'}), (t:Task {code: 'T-001'}),
+      (assignee:Employee {id: 'E01'}), (controller:Employee {id: 'E04'}),
+      (r:Resolution {id: 'R-001'}), (author:Employee {id: 'E04'})
+MERGE (d)-[:HAS_TYPE]->(ty)
+MERGE (d)-[:FROM_EXTERNAL]->(org)
+MERGE (d)-[:HAS_TASK]->(t)
+MERGE (t)-[:ASSIGNED_TO]->(assignee)
+MERGE (d)-[:CONTROLLED_BY]->(controller)
+MERGE (d)-[:HAS_RESOLUTION]->(r)
+MERGE (r)-[:WRITTEN_BY]->(author);
+
+MATCH (d:Document {number: 'ИСХ-205'}), (ty:DocumentType {code: 'DT-OUT'}),
+      (org:ExternalOrg {code: 'ORG-02'}), (t:Task {code: 'T-002'}),
+      (assignee:Employee {id: 'E02'}), (controller:Employee {id: 'E04'})
+MERGE (d)-[:HAS_TYPE]->(ty)
+MERGE (d)-[:TO_EXTERNAL]->(org)
+MERGE (d)-[:HAS_TASK]->(t)
+MERGE (t)-[:ASSIGNED_TO]->(assignee)
+MERGE (d)-[:CONTROLLED_BY]->(controller);
+
+MATCH (d:Document {number: 'ВН-033'}), (ty:DocumentType {code: 'DT-INTERNAL'}),
+      (dep:Department {code: 'D-GEN'}), (creator:Employee {id: 'E04'}),
+      (t:Task {code: 'T-003'}), (assignee:Employee {id: 'E05'}),
+      (controller:Employee {id: 'E04'})
+MERGE (d)-[:HAS_TYPE]->(ty)
+MERGE (d)-[:FROM_DEPARTMENT]->(dep)
+MERGE (d)-[:CREATED_BY]->(creator)
+MERGE (d)-[:HAS_TASK]->(t)
+MERGE (t)-[:ASSIGNED_TO]->(assignee)
+MERGE (d)-[:CONTROLLED_BY]->(controller);
+
+MATCH (d:Document {number: 'ВХ-118'}), (ty:DocumentType {code: 'DT-IN'}),
+      (org:ExternalOrg {code: 'ORG-01'}), (t:Task {code: 'T-004'}),
+      (assignee:Employee {id: 'E03'}), (controller:Employee {id: 'E04'}),
+      (r:Resolution {id: 'R-002'}), (author:Employee {id: 'E04'}),
+      (change:DeadlineChange {id: 'DC-001'})
+MERGE (d)-[:HAS_TYPE]->(ty)
+MERGE (d)-[:FROM_EXTERNAL]->(org)
+MERGE (d)-[:HAS_TASK]->(t)
+MERGE (t)-[:ASSIGNED_TO]->(assignee)
+MERGE (d)-[:CONTROLLED_BY]->(controller)
+MERGE (d)-[:HAS_RESOLUTION]->(r)
+MERGE (r)-[:WRITTEN_BY]->(author)
+MERGE (t)-[:HAS_DEADLINE_CHANGE]->(change);
+
+MATCH (d:Document {number: 'ИСХ-212'}), (ty:DocumentType {code: 'DT-OUT'}),
+      (org:ExternalOrg {code: 'ORG-01'}), (t:Task {code: 'T-005'}),
+      (assignee:Employee {id: 'E01'}), (controller:Employee {id: 'E04'})
+MERGE (d)-[:HAS_TYPE]->(ty)
+MERGE (d)-[:TO_EXTERNAL]->(org)
+MERGE (d)-[:HAS_TASK]->(t)
+MERGE (t)-[:ASSIGNED_TO]->(assignee)
+MERGE (d)-[:CONTROLLED_BY]->(controller);
+
+MATCH (d:Document {number: 'ВН-034'}), (ty:DocumentType {code: 'DT-INTERNAL'}),
+      (dep:Department {code: 'D-HR'}), (creator:Employee {id: 'E05'}),
+      (t:Task {code: 'T-006'}), (assignee:Employee {id: 'E05'}),
+      (controller:Employee {id: 'E04'})
+MERGE (d)-[:HAS_TYPE]->(ty)
+MERGE (d)-[:FROM_DEPARTMENT]->(dep)
+MERGE (d)-[:CREATED_BY]->(creator)
+MERGE (d)-[:HAS_TASK]->(t)
+MERGE (t)-[:ASSIGNED_TO]->(assignee)
+MERGE (d)-[:CONTROLLED_BY]->(controller);
+\end{Verbatim}
+Даты хранятся строками в ISO-формате \texttt{YYYY-MM-DD}; для этого формата
+лексикографическое сравнение соответствует хронологическому.
+
+\subsection{Текст запросов}
+Составлен список из десяти запросов возрастающей сложности:
+\begin{enumerate}
+\item Документы, зарегистрированные 1 декабря 2026 года.
+\item Поручения с истекшим сроком на 2 декабря 2026 года.
+\item Уведомления о задачах со сроком в ближайшие 7 дней.
+\item Задачи и исполнители по документу ИСХ-205.
+\item Входящая документация от ООО «Вектор».
+\item Внутренние документы, сформированные Общим отделом.
+\item Документы, находящиеся на контроле у Марии Кузнецовой.
+\item Карточка документа: резолюции и их авторы (для ВХ-118).
+\item История переноса срока исполнения поручения T-004.
+\item Назначение нового исполнителя поручения T-003.
+\end{enumerate}
+
+\subsection{Результаты выполнения запросов}
+
+\clearpage
+\subsection*{Запрос 1}
+\addcontentsline{toc}{subsection}{Запрос 1}
+\noindent\textbf{Формулировка.} Документы, зарегистрированные 1 декабря 2026 года.\par
+\smallskip
+\noindent\textbf{Шаблон запроса на языке Cypher}\par
+\begin{Verbatim}[fontsize=\small,breaklines=true,breakanywhere=true,frame=single]
+MATCH (d:Document)-[:HAS_ATTRIBUTE]->
+      (registered:Attribute {key: 'registered', value: '2026-12-01'})
+MATCH (d)-[:HAS_ATTRIBUTE]->(created:Attribute {key: 'created'})
+MATCH (d)-[:HAS_ATTRIBUTE]->(title:Attribute {key: 'title'})
+MATCH (d)-[:HAS_TYPE]->(:DocumentType)-[:HAS_ATTRIBUTE]->
+      (typeName:Attribute {key: 'name'})
+RETURN d.number AS Номер, title.value AS Название, typeName.value AS Тип,
+       created.value AS Дата_создания, registered.value AS Дата_регистрации
+ORDER BY d.number;
+\end{Verbatim}
+\smallskip
+\noindent\textbf{Скриншот запроса и его выполнения}\par
+\begin{center}
+\includegraphics[width=0.98\linewidth,height=5.2cm,keepaspectratio]{\detokenize{screenshots/Screenshot 2026-12-02 at 15.00.25.png}}
+\end{center}
+\begin{center}
+\refstepcounter{figure}\textbf{Рис. \thefigure: Запрос 1 и результат его выполнения в Neo4j}
+\end{center}
+\noindent\textbf{Полученная выборка} (2 строк):\par
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{2pt}
+\begin{tabularx}{\linewidth}{|X|X|X|X|X|}
+\hline
+\textbf{Номер} & \textbf{Название} & \textbf{Тип} & \textbf{Дата\_\allowbreak{}создания} & \textbf{Дата\_\allowbreak{}регистрации} \\ \hline
+ВН-033 & О проведении инвентаризации & Внутренний & 2026-11-30 & 2026-12-01 \\ \hline
+ИСХ-212 & Приглашение к переговорам & Исходящий & 2026-11-30 & 2026-12-01 \\ \hline
+\end{tabularx}
+\end{center}
+\noindent\textit{Комментарий.} На дату 1 декабря зарегистрированы два документа: внутренний ВН-033 и исходящий ИСХ-212. Оба созданы 30 ноября, то есть дата регистрации может отличаться от даты создания.
+
+
+\clearpage
+\subsection*{Запрос 2}
+\addcontentsline{toc}{subsection}{Запрос 2}
+\noindent\textbf{Формулировка.} Поручения с истекшим сроком на 2 декабря 2026 года.\par
+\smallskip
+\noindent\textbf{Шаблон запроса на языке Cypher}\par
+\begin{Verbatim}[fontsize=\small,breaklines=true,breakanywhere=true,frame=single]
+MATCH (d:Document)-[:HAS_TASK]->(t:Task)-[:ASSIGNED_TO]->(e:Employee)
+MATCH (d)-[:HAS_ATTRIBUTE]->(docTitle:Attribute {key: 'title'})
+MATCH (t)-[:HAS_ATTRIBUTE]->(taskTitle:Attribute {key: 'title'})
+MATCH (t)-[:HAS_ATTRIBUTE]->(due:Attribute {key: 'dueDate'})
+MATCH (t)-[:HAS_ATTRIBUTE]->(status:Attribute {key: 'status'})
+MATCH (e)-[:HAS_ATTRIBUTE]->(surname:Attribute {key: 'surname'})
+MATCH (e)-[:HAS_ATTRIBUTE]->(givenName:Attribute {key: 'name'})
+WHERE status.value <> 'Выполнено' AND due.value < '2026-12-02'
+RETURN d.number AS Документ, docTitle.value AS Название_документа,
+       taskTitle.value AS Поручение, due.value AS Срок,
+       surname.value + ' ' + givenName.value AS Исполнитель
+ORDER BY due.value;
+\end{Verbatim}
+\smallskip
+\noindent\textbf{Скриншот запроса и его выполнения}\par
+\begin{center}
+\includegraphics[width=0.98\linewidth,height=5.2cm,keepaspectratio]{\detokenize{screenshots/Screenshot 2026-12-02 at 15.00.40.png}}
+\end{center}
+\begin{center}
+\refstepcounter{figure}\textbf{Рис. \thefigure: Запрос 2 и результат его выполнения в Neo4j}
+\end{center}
+\noindent\textbf{Полученная выборка} (2 строк):\par
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{2pt}
+\begin{tabularx}{\linewidth}{|X|X|X|X|X|}
+\hline
+\textbf{Документ} & \textbf{Название\_\allowbreak{}документа} & \textbf{Поручение} & \textbf{Срок} & \textbf{Исполнитель} \\ \hline
+ВХ-101 & О предоставлении сведений & Подготовить и направить запрошенные сведения & 2026-11-30 & Иванов Сергей \\ \hline
+ВХ-118 & О согласовании проекта договора & Подготовить замечания к проекту договора & 2026-12-01 & Сидоров Павел \\ \hline
+\end{tabularx}
+\end{center}
+\noindent\textit{Комментарий.} На 2 декабря просрочены два незавершённых поручения: T-001 по ВХ-101 со сроком 30 ноября и T-004 по ВХ-118 со сроком 1 декабря. Результат отсортирован по сроку исполнения.
+
+
+\clearpage
+\subsection*{Запрос 3}
+\addcontentsline{toc}{subsection}{Запрос 3}
+\noindent\textbf{Формулировка.} Уведомления о задачах со сроком в ближайшие 7 дней.\par
+\smallskip
+\noindent\textbf{Шаблон запроса на языке Cypher}\par
+\begin{Verbatim}[fontsize=\small,breaklines=true,breakanywhere=true,frame=single]
+MATCH (d:Document)-[:HAS_TASK]->(t:Task)-[:ASSIGNED_TO]->(e:Employee)
+MATCH (d)-[:HAS_ATTRIBUTE]->(docTitle:Attribute {key: 'title'})
+MATCH (t)-[:HAS_ATTRIBUTE]->(taskTitle:Attribute {key: 'title'})
+MATCH (t)-[:HAS_ATTRIBUTE]->(due:Attribute {key: 'dueDate'})
+MATCH (t)-[:HAS_ATTRIBUTE]->(status:Attribute {key: 'status'})
+MATCH (e)-[:HAS_ATTRIBUTE]->(surname:Attribute {key: 'surname'})
+MATCH (e)-[:HAS_ATTRIBUTE]->(givenName:Attribute {key: 'name'})
+MATCH (e)-[:HAS_ATTRIBUTE]->(position:Attribute {key: 'position'})
+WHERE status.value <> 'Выполнено'
+  AND due.value >= '2026-12-03' AND due.value <= '2026-12-09'
+RETURN d.number AS Документ, docTitle.value AS Название_документа,
+       taskTitle.value AS Поручение, due.value AS Срок,
+       surname.value + ' ' + givenName.value AS Исполнитель,
+       position.value AS Должность
+ORDER BY due.value;
+\end{Verbatim}
+\smallskip
+\noindent\textbf{Скриншот запроса и его выполнения}\par
+\begin{center}
+\includegraphics[width=0.98\linewidth,height=5.2cm,keepaspectratio]{\detokenize{screenshots/Screenshot 2026-12-02 at 15.00.54.png}}
+\end{center}
+\begin{center}
+\refstepcounter{figure}\textbf{Рис. \thefigure: Запрос 3 и результат его выполнения в Neo4j}
+\end{center}
+\noindent\textbf{Полученная выборка} (1 строк):\par
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{2pt}
+\begin{tabularx}{\linewidth}{|X|X|X|X|X|X|}
+\hline
+\textbf{Документ} & \textbf{Название\_\allowbreak{}документа} & \textbf{Поручение} & \textbf{Срок} & \textbf{Исполнитель} & \textbf{Должность} \\ \hline
+ИСХ-205 & Ответ на запрос о поставках & Подготовить ответ о сроках поставки & 2026-12-05 & Петрова Анна & Главный специалист общего отдела \\ \hline
+\end{tabularx}
+\end{center}
+\noindent\textit{Комментарий.} В интервал с 3 по 9 декабря попало одно поручение — T-002 по ИСХ-205 со сроком 5 декабря. Его исполнитель — Анна Петрова, главный специалист общего отдела.
+
+
+\clearpage
+\subsection*{Запрос 4}
+\addcontentsline{toc}{subsection}{Запрос 4}
+\noindent\textbf{Формулировка.} Задачи и исполнители по документу ИСХ-205.\par
+\smallskip
+\noindent\textbf{Шаблон запроса на языке Cypher}\par
+\begin{Verbatim}[fontsize=\small,breaklines=true,breakanywhere=true,frame=single]
+MATCH (d:Document {number: 'ИСХ-205'})-[:HAS_TASK]->(t:Task)
+MATCH (t)-[:ASSIGNED_TO]->(e:Employee)
+MATCH (t)-[:HAS_ATTRIBUTE]->(taskTitle:Attribute {key: 'title'})
+MATCH (t)-[:HAS_ATTRIBUTE]->(due:Attribute {key: 'dueDate'})
+MATCH (t)-[:HAS_ATTRIBUTE]->(status:Attribute {key: 'status'})
+MATCH (e)-[:HAS_ATTRIBUTE]->(surname:Attribute {key: 'surname'})
+MATCH (e)-[:HAS_ATTRIBUTE]->(givenName:Attribute {key: 'name'})
+MATCH (e)-[:HAS_ATTRIBUTE]->(patronymic:Attribute {key: 'patronymic'})
+MATCH (e)-[:HAS_ATTRIBUTE]->(position:Attribute {key: 'position'})
+RETURN d.number AS Документ, t.code AS Код_задачи,
+       taskTitle.value AS Поручение, due.value AS Срок,
+       status.value AS Статус,
+       surname.value + ' ' + givenName.value + ' ' + patronymic.value AS Исполнитель,
+       position.value AS Должность;
+\end{Verbatim}
+\smallskip
+\noindent\textbf{Скриншот запроса и его выполнения}\par
+\begin{center}
+\includegraphics[width=0.98\linewidth,height=5.2cm,keepaspectratio]{\detokenize{screenshots/Screenshot 2026-12-02 at 15.01.16.png}}
+\end{center}
+\begin{center}
+\refstepcounter{figure}\textbf{Рис. \thefigure: Запрос 4 и результат его выполнения в Neo4j}
+\end{center}
+\noindent\textbf{Полученная выборка} (1 строк):\par
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{2pt}
+\begin{tabularx}{\linewidth}{|X|X|X|X|X|X|X|}
+\hline
+\textbf{Документ} & \textbf{Код\_\allowbreak{}задачи} & \textbf{Поручение} & \textbf{Срок} & \textbf{Статус} & \textbf{Исполнитель} & \textbf{Должность} \\ \hline
+ИСХ-205 & T-002 & Подготовить ответ о сроках поставки & 2026-12-05 & В работе & Петрова Анна Игоревна & Главный специалист общего отдела \\ \hline
+\end{tabularx}
+\end{center}
+\noindent\textit{Комментарий.} Для исходящего документа ИСХ-205 найдено поручение T-002. Оно имеет статус «В работе», срок 5 декабря и назначено Анне Петровой Игоревне.
+
+
+\clearpage
+\subsection*{Запрос 5}
+\addcontentsline{toc}{subsection}{Запрос 5}
+\noindent\textbf{Формулировка.} Входящая документация от ООО «Вектор».\par
+\smallskip
+\noindent\textbf{Шаблон запроса на языке Cypher}\par
+\begin{Verbatim}[fontsize=\small,breaklines=true,breakanywhere=true,frame=single]
+MATCH (d:Document)-[:FROM_EXTERNAL]->(org:ExternalOrg {code: 'ORG-01'})
+MATCH (org)-[:HAS_ATTRIBUTE]->(orgName:Attribute {key: 'name'})
+MATCH (d)-[:HAS_TYPE]->(:DocumentType)-[:HAS_ATTRIBUTE]->
+      (:Attribute {key: 'name', value: 'Входящий'})
+MATCH (d)-[:HAS_ATTRIBUTE]->(title:Attribute {key: 'title'})
+MATCH (d)-[:HAS_ATTRIBUTE]->(registered:Attribute {key: 'registered'})
+RETURN d.number AS Документ, title.value AS Название,
+       orgName.value AS Корреспондент, registered.value AS Дата_регистрации
+ORDER BY registered.value;
+\end{Verbatim}
+\smallskip
+\noindent\textbf{Скриншот запроса и его выполнения}\par
+\begin{center}
+\includegraphics[width=0.98\linewidth,height=5.2cm,keepaspectratio]{\detokenize{screenshots/Screenshot 2026-12-02 at 15.01.29.png}}
+\end{center}
+\begin{center}
+\refstepcounter{figure}\textbf{Рис. \thefigure: Запрос 5 и результат его выполнения в Neo4j}
+\end{center}
+\noindent\textbf{Полученная выборка} (2 строк):\par
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{2pt}
+\begin{tabularx}{\linewidth}{|X|X|X|X|}
+\hline
+\textbf{Документ} & \textbf{Название} & \textbf{Корреспондент} & \textbf{Дата\_\allowbreak{}регистрации} \\ \hline
+ВХ-101 & О предоставлении сведений & ООО «Вектор» & 2026-10-02 \\ \hline
+ВХ-118 & О согласовании проекта договора & ООО «Вектор» & 2026-11-20 \\ \hline
+\end{tabularx}
+\end{center}
+\noindent\textit{Комментарий.} От ООО «Вектор» зарегистрированы два входящих документа: ВХ-101 (2 октября) и ВХ-118 (20 ноября). Запрос учитывает одновременно корреспондента и тип документа.
+
+
+\clearpage
+\subsection*{Запрос 6}
+\addcontentsline{toc}{subsection}{Запрос 6}
+\noindent\textbf{Формулировка.} Внутренние документы, сформированные Общим отделом.\par
+\smallskip
+\noindent\textbf{Шаблон запроса на языке Cypher}\par
+\begin{Verbatim}[fontsize=\small,breaklines=true,breakanywhere=true,frame=single]
+MATCH (d:Document)-[:FROM_DEPARTMENT]->(dep:Department {code: 'D-GEN'})
+MATCH (dep)-[:HAS_ATTRIBUTE]->(depName:Attribute {key: 'name'})
+MATCH (d)-[:HAS_TYPE]->(:DocumentType)-[:HAS_ATTRIBUTE]->
+      (:Attribute {key: 'name', value: 'Внутренний'})
+MATCH (d)-[:CREATED_BY]->(creator:Employee)
+MATCH (creator)-[:HAS_ATTRIBUTE]->(creatorSurname:Attribute {key: 'surname'})
+MATCH (creator)-[:HAS_ATTRIBUTE]->(creatorName:Attribute {key: 'name'})
+MATCH (d)-[:HAS_ATTRIBUTE]->(title:Attribute {key: 'title'})
+MATCH (d)-[:HAS_ATTRIBUTE]->(registered:Attribute {key: 'registered'})
+RETURN d.number AS Документ, title.value AS Название,
+       depName.value AS Подразделение,
+       creatorSurname.value + ' ' + creatorName.value AS Автор,
+       registered.value AS Дата_регистрации
+ORDER BY registered.value;
+\end{Verbatim}
+\smallskip
+\noindent\textbf{Скриншот запроса и его выполнения}\par
+\begin{center}
+\includegraphics[width=0.98\linewidth,height=5.2cm,keepaspectratio]{\detokenize{screenshots/Screenshot 2026-12-02 at 15.01.44.png}}
+\end{center}
+\begin{center}
+\refstepcounter{figure}\textbf{Рис. \thefigure: Запрос 6 и результат его выполнения в Neo4j}
+\end{center}
+\noindent\textbf{Полученная выборка} (1 строк):\par
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{2pt}
+\begin{tabularx}{\linewidth}{|X|X|X|X|X|}
+\hline
+\textbf{Документ} & \textbf{Название} & \textbf{Подразделение} & \textbf{Автор} & \textbf{Дата\_\allowbreak{}регистрации} \\ \hline
+ВН-033 & О проведении инвентаризации & Общий отдел & Кузнецова Мария & 2026-12-01 \\ \hline
+\end{tabularx}
+\end{center}
+\noindent\textit{Комментарий.} Условию соответствует один внутренний документ Общего отдела — ВН-033. Его автором указана Мария Кузнецова.
+
+
+\clearpage
+\subsection*{Запрос 7}
+\addcontentsline{toc}{subsection}{Запрос 7}
+\noindent\textbf{Формулировка.} Документы, находящиеся на контроле у Марии Кузнецовой.\par
+\smallskip
+\noindent\textbf{Шаблон запроса на языке Cypher}\par
+\begin{Verbatim}[fontsize=\small,breaklines=true,breakanywhere=true,frame=single]
+MATCH (d:Document)-[:CONTROLLED_BY]->(e:Employee {id: 'E04'})
+MATCH (e)-[:HAS_ATTRIBUTE]->(surname:Attribute {key: 'surname'})
+MATCH (e)-[:HAS_ATTRIBUTE]->(givenName:Attribute {key: 'name'})
+MATCH (d)-[:HAS_ATTRIBUTE]->(title:Attribute {key: 'title'})
+MATCH (d)-[:HAS_ATTRIBUTE]->(registered:Attribute {key: 'registered'})
+RETURN d.number AS Документ, title.value AS Название,
+       surname.value + ' ' + givenName.value AS Контролер,
+       registered.value AS Дата_регистрации
+ORDER BY registered.value, d.number;
+\end{Verbatim}
+\smallskip
+\noindent\textbf{Скриншот запроса и его выполнения}\par
+\begin{center}
+\includegraphics[width=0.98\linewidth,height=5.2cm,keepaspectratio]{\detokenize{screenshots/Screenshot 2026-12-02 at 15.01.59.png}}
+\end{center}
+\begin{center}
+\refstepcounter{figure}\textbf{Рис. \thefigure: Запрос 7 и результат его выполнения в Neo4j}
+\end{center}
+\noindent\textbf{Полученная выборка} (6 строк):\par
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{2pt}
+\begin{tabularx}{\linewidth}{|X|X|X|X|}
+\hline
+\textbf{Документ} & \textbf{Название} & \textbf{Контролер} & \textbf{Дата\_\allowbreak{}регистрации} \\ \hline
+ВХ-101 & О предоставлении сведений & Кузнецова Мария & 2026-10-02 \\ \hline
+ВХ-118 & О согласовании проекта договора & Кузнецова Мария & 2026-11-20 \\ \hline
+ИСХ-205 & Ответ на запрос о поставках & Кузнецова Мария & 2026-11-26 \\ \hline
+ВН-033 & О проведении инвентаризации & Кузнецова Мария & 2026-12-01 \\ \hline
+ИСХ-212 & Приглашение к переговорам & Кузнецова Мария & 2026-12-01 \\ \hline
+ВН-034 & О графике отпусков & Кузнецова Мария & 2026-12-02 \\ \hline
+\end{tabularx}
+\end{center}
+\noindent\textit{Комментарий.} Все шесть документов базы находятся на контроле у Марии Кузнецовой. Порядок вывода задаётся датой регистрации, а при совпадении дат — номером документа.
+
+
+\clearpage
+\subsection*{Запрос 8}
+\addcontentsline{toc}{subsection}{Запрос 8}
+\noindent\textbf{Формулировка.} Карточка документа: резолюции и их авторы (для ВХ-118).\par
+\smallskip
+\noindent\textbf{Шаблон запроса на языке Cypher}\par
+\begin{Verbatim}[fontsize=\small,breaklines=true,breakanywhere=true,frame=single]
+MATCH (d:Document {number: 'ВХ-118'})-[:HAS_RESOLUTION]->(r:Resolution)
+MATCH (r)-[:WRITTEN_BY]->(e:Employee)
+MATCH (d)-[:HAS_ATTRIBUTE]->(title:Attribute {key: 'title'})
+MATCH (r)-[:HAS_ATTRIBUTE]->(resolutionText:Attribute {key: 'text'})
+MATCH (e)-[:HAS_ATTRIBUTE]->(surname:Attribute {key: 'surname'})
+MATCH (e)-[:HAS_ATTRIBUTE]->(givenName:Attribute {key: 'name'})
+MATCH (e)-[:HAS_ATTRIBUTE]->(patronymic:Attribute {key: 'patronymic'})
+MATCH (e)-[:HAS_ATTRIBUTE]->(position:Attribute {key: 'position'})
+RETURN d.number AS Документ, title.value AS Название,
+       resolutionText.value AS Резолюция,
+       surname.value + ' ' + givenName.value + ' ' + patronymic.value AS Автор_резолюции,
+       position.value AS Должность;
+\end{Verbatim}
+\smallskip
+\noindent\textbf{Скриншот запроса и его выполнения}\par
+\begin{center}
+\includegraphics[width=0.98\linewidth,height=5.2cm,keepaspectratio]{\detokenize{screenshots/Screenshot 2026-12-02 at 15.02.11.png}}
+\end{center}
+\begin{center}
+\refstepcounter{figure}\textbf{Рис. \thefigure: Запрос 8 и результат его выполнения в Neo4j}
+\end{center}
+\noindent\textbf{Полученная выборка} (1 строк):\par
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{2pt}
+\begin{tabularx}{\linewidth}{|X|X|X|X|X|}
+\hline
+\textbf{Документ} & \textbf{Название} & \textbf{Резолюция} & \textbf{Автор\_\allowbreak{}резолюции} & \textbf{Должность} \\ \hline
+ВХ-118 & О согласовании проекта договора & Представить замечания к проекту & Кузнецова Мария Викторовна & Начальник общего отдела \\ \hline
+\end{tabularx}
+\end{center}
+\noindent\textit{Комментарий.} Карточка ВХ-118 содержит резолюцию «Представить замечания к проекту». Её автор — Мария Кузнецова Викторовна, начальник общего отдела.
+
+
+\clearpage
+\subsection*{Запрос 9}
+\addcontentsline{toc}{subsection}{Запрос 9}
+\noindent\textbf{Формулировка.} История переноса срока исполнения поручения T-004.\par
+\smallskip
+\noindent\textbf{Шаблон запроса на языке Cypher}\par
+\begin{Verbatim}[fontsize=\small,breaklines=true,breakanywhere=true,frame=single]
+MATCH (t:Task {code: 'T-004'})-[:HAS_DEADLINE_CHANGE]->(c:DeadlineChange)
+MATCH (d:Document)-[:HAS_TASK]->(t)
+MATCH (t)-[:HAS_ATTRIBUTE]->(taskTitle:Attribute {key: 'title'})
+MATCH (c)-[:HAS_ATTRIBUTE]->(oldDate:Attribute {key: 'oldDate'})
+MATCH (c)-[:HAS_ATTRIBUTE]->(newDate:Attribute {key: 'newDate'})
+MATCH (c)-[:HAS_ATTRIBUTE]->(changedOn:Attribute {key: 'changedOn'})
+MATCH (c)-[:HAS_ATTRIBUTE]->(reason:Attribute {key: 'reason'})
+RETURN d.number AS Документ, taskTitle.value AS Поручение,
+       oldDate.value AS Прежний_срок, newDate.value AS Новый_срок,
+       changedOn.value AS Дата_изменения, reason.value AS Причина;
+\end{Verbatim}
+\smallskip
+\noindent\textbf{Скриншот запроса и его выполнения}\par
+\begin{center}
+\includegraphics[width=0.98\linewidth,height=5.2cm,keepaspectratio]{\detokenize{screenshots/Screenshot 2026-12-02 at 15.02.23.png}}
+\end{center}
+\begin{center}
+\refstepcounter{figure}\textbf{Рис. \thefigure: Запрос 9 и результат его выполнения в Neo4j}
+\end{center}
+\noindent\textbf{Полученная выборка} (1 строк):\par
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{2pt}
+\begin{tabularx}{\linewidth}{|X|X|X|X|X|X|}
+\hline
+\textbf{Документ} & \textbf{Поручение} & \textbf{Прежний\_\allowbreak{}срок} & \textbf{Новый\_\allowbreak{}срок} & \textbf{Дата\_\allowbreak{}изменения} & \textbf{Причина} \\ \hline
+ВХ-118 & Подготовить замечания к проекту договора & 2026-11-28 & 2026-12-01 & 2026-11-25 & Ожидание дополнительных материалов \\ \hline
+\end{tabularx}
+\end{center}
+\noindent\textit{Комментарий.} Для T-004 зафиксирован перенос срока с 28 ноября на 1 декабря. Изменение внесено 25 ноября из-за ожидания дополнительных материалов.
+
+
+\clearpage
+\subsection*{Запрос 10}
+\addcontentsline{toc}{subsection}{Запрос 10}
+\noindent\textbf{Формулировка.} Назначение нового исполнителя поручения T-003.\par
+\smallskip
+\noindent\textbf{Шаблон запроса на языке Cypher}\par
+\begin{Verbatim}[fontsize=\small,breaklines=true,breakanywhere=true,frame=single]
+MATCH (t:Task {code: 'T-003'})-[old:ASSIGNED_TO]->(previous:Employee)
+MATCH (new:Employee {id: 'E02'})
+MATCH (t)-[:HAS_ATTRIBUTE]->(taskTitle:Attribute {key: 'title'})
+MATCH (previous)-[:HAS_ATTRIBUTE]->(previousSurname:Attribute {key: 'surname'})
+MATCH (previous)-[:HAS_ATTRIBUTE]->(previousName:Attribute {key: 'name'})
+MATCH (new)-[:HAS_ATTRIBUTE]->(newSurname:Attribute {key: 'surname'})
+MATCH (new)-[:HAS_ATTRIBUTE]->(newName:Attribute {key: 'name'})
+MERGE (t)-[:PREVIOUSLY_ASSIGNED_TO {changedOn: '2026-12-02'}]->(previous)
+DELETE old
+CREATE (t)-[:ASSIGNED_TO]->(new)
+RETURN t.code AS Код_задачи, taskTitle.value AS Поручение,
+       previousSurname.value + ' ' + previousName.value AS Прежний_исполнитель,
+       newSurname.value + ' ' + newName.value AS Новый_исполнитель;
+\end{Verbatim}
+\smallskip
+\noindent\textbf{Скриншот запроса и его выполнения}\par
+\begin{center}
+\includegraphics[width=0.98\linewidth,height=5.2cm,keepaspectratio]{\detokenize{screenshots/Screenshot 2026-12-07 at 05.52.09.png}}
+\end{center}
+\begin{center}
+\refstepcounter{figure}\textbf{Рис. \thefigure: Запрос 10 и результат его выполнения в Neo4j}
+\end{center}
+\noindent\textbf{Полученная выборка} (1 строк):\par
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{2pt}
+\begin{tabularx}{\linewidth}{|X|X|X|X|}
+\hline
+\textbf{Код\_\allowbreak{}задачи} & \textbf{Поручение} & \textbf{Прежний\_\allowbreak{}исполнитель} & \textbf{Новый\_\allowbreak{}исполнитель} \\ \hline
+T-003 & Собрать сведения от подразделений & Орлова Елена & Петрова Анна \\ \hline
+\end{tabularx}
+\end{center}
+\noindent\textit{Комментарий.} Исполнитель поручения T-003 заменён: Елена Орлова — на Анну Петрову. Связь PREVIOUSLY\_ASSIGNED\_TO сохраняет прежнего исполнителя в истории.
+
+\clearpage
+\section{Вывод}
+Выполнена лабораторная работа по изучению графовой СУБД Neo4j. Создана модель
+делопроизводства из 108 вершин и 118 ориентированных отношений, в том числе
+28 предметных вершин и 80 вершин атрибутов. Выполнены десять Cypher-запросов:
+поиск документов по датам и корреспондентам, контроль сроков поручений,
+определение исполнителей и контролёров, получение резолюций и истории
+переноса срока, а также смена исполнителя с сохранением истории.
+
+Результаты запросов согласуются с сохранённой выборкой
+\texttt{query\_results.json}. Операция изменения исполнителя является
+изменяющей состояние: при повторном прямом запуске запроса без сброса графа
+пара «прежний/новый исполнитель» может отличаться от результата первого
+выполнения. Скрипт \texttt{run\_lab.py} перед запуском набора запросов
+восстанавливает начальное назначение, после чего выполняет десять запросов
+по порядку и сохраняет результаты.
+\end{document}

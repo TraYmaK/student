@@ -198,7 +198,7 @@ sample_sizes = np.arange(1, 1001, 10)
 if sample_sizes[-1] != 1000:
     sample_sizes = np.append(sample_sizes, 1000)
 
-number_of_trajectories = 50
+number_of_trajectories = 100
 means = np.empty((number_of_trajectories, len(sample_sizes)))
 
 for trajectory in range(number_of_trajectories):
@@ -223,6 +223,34 @@ plt.close(fig)
 print("Сохранён график law_of_large_numbers.png")
 print("\nЗакон больших чисел:")
 print("Теоретическое среднее: 3.0000")
-print(f"Среднее по 50 траекториям при n=1000: {np.mean(means[:, -1]):.4f}")
+print(f"Среднее по 100 траекториям при n=1000: {np.mean(means[:, -1]):.4f}")
 print(f"Среднее первой траектории при n=1000: {means[0, -1]:.4f}")
 print(f"Теоретическая стандартная ошибка при n=1000: {np.sqrt(3 / 1000):.4f}")
+
+
+# ---------------------------------------------------------------------------
+# 7. Центральная предельная теорема (дополнительная иллюстрация)
+# ---------------------------------------------------------------------------
+
+replications = 5000
+clt_sizes = [1, 5, 30]
+x_standard = np.linspace(-4, 4, 400)
+fig, axes = plt.subplots(1, 3, figsize=(14, 4))
+
+for ax, sample_size in zip(axes, clt_sizes):
+    simulated_samples = rng.poisson(lam=3, size=(replications, sample_size))
+    sample_means = simulated_samples.mean(axis=1)
+    standard_means = (sample_means - 3) / np.sqrt(3 / sample_size)
+    ax.hist(standard_means, bins=35, density=True, alpha=0.65, edgecolor="white", label="Моделирование")
+    ax.plot(x_standard, stats.norm.pdf(x_standard), color="red", lw=2, label="Стандартная нормаль")
+    ax.set_title(f"Размер выборки n = {sample_size}")
+    ax.set_xlabel("Стандартизованное среднее")
+    ax.set_ylabel("Плотность")
+    ax.legend()
+    ax.grid(alpha=0.2)
+
+plt.suptitle("ЦПТ: распределение средних становится нормальным")
+plt.tight_layout()
+plt.savefig("central_limit_theorem.png", dpi=150)
+plt.close(fig)
+print("Сохранён график central_limit_theorem.png")

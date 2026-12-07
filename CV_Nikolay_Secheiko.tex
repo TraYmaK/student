@@ -1,0 +1,95 @@
+% Compile with: xelatex CV_Nikolay_Secheiko.tex
+% Edit the values below; optional fields render only when non-empty.
+% Add JavaScript/Python and English/Polish only when you can confirm them.
+% Metrics and testing claims are optional until you can supply real values.
+
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[a4paper,margin=1.55cm]{geometry}
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\setdefaultlanguage{russian}
+\setotherlanguage{english}
+\setmainfont{Arial}
+\setsansfont{Arial}
+\setmonofont{Courier New}
+\newfontfamily\cyrillicfonttt{Arial}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+\usepackage{etoolbox}
+
+\definecolor{navy}{HTML}{17365D}
+\definecolor{muted}{HTML}{555555}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlist[itemize]{leftmargin=1.25em,itemsep=2pt,topsep=3pt,parsep=0pt,partopsep=0pt}
+\titleformat{\section}{\large\bfseries\color{navy}}{}{0pt}{}[\vspace{-2pt}\titlerule]
+\titlespacing*{\section}{0pt}{8pt}{4pt}
+
+% ---------------- Editable fields ----------------
+\newcommand{\locationLine}{}       % e.g. Warsaw · open to remote work
+\newcommand{\privacyScale}{}       % e.g. 12 devices
+\newcommand{\kernelFrom}{}         % previous setup time, in minutes
+\newcommand{\kernelTo}{}           % new setup time, in minutes
+\newcommand{\sentryCount}{}        % number of errors
+\newcommand{\sentryPeriod}{}       % reporting period
+\newcommand{\grafanaScale}{}       % e.g. 8 processes or 12 devices
+\newcommand{\verifiedLanguages}{}  % e.g. JavaScript, Python (only if verified)
+\newcommand{\gameTest}{}           % e.g. tested on Windows 11; 10 games played
+\newcommand{\englishLevel}{}       % CEFR level, e.g. B2
+\newcommand{\polishLevel}{}        % CEFR level; leave empty if not applicable
+% --------------------------------------------------
+
+\begin{document}
+
+{\LARGE\bfseries\color{navy} Николай Сечейко}\\[-1pt]
+{\large\bfseries Software Engineer (OpenWRT, Linux)}\\[4pt]
+\href{mailto:ksechejkoo@gmail.com}{ksechejkoo@gmail.com}
+\quad|\quad
+\href{https://github.com/TraYmaK}{github.com/TraYmaK}
+\quad|\quad
+Telegram: @nxicolz
+\ifdefempty{\locationLine}{}{\\[2pt]\locationLine}
+
+\section*{Профиль}
+Software Engineer с 1 годом коммерческого опыта в разработке ПО для устройств на OpenWRT. Внедрил Sentry и настроил Grafana для централизованной диагностики ошибок и наблюдения за системными процессами.
+
+\section*{Опыт работы}
+\textbf{Software Engineer} \quad|\quad DevOps-компания (NDA) \quad|\quad 2024--2025
+\begin{itemize}
+  \item Настроил системное логирование с фильтрацией и маскированием персональных данных\ifdefempty{\privacyScale}{}{ на \privacyScale, помогая снизить риск утечки}.
+  \item Разработал скрипты автоматизации загрузки ядер OpenWRT\ifdefempty{\kernelFrom}{}{; сократил время настройки с \kernelFrom{} до \kernelTo{} минут}.
+  \item Внедрил Sentry SDK для централизованного отслеживания ошибок\ifdefempty{\sentryCount}{}{; за \sentryPeriod{} выявлено \sentryCount{} ошибок}.
+  \item Настроил мониторинг системных процессов в Grafana\ifdefempty{\grafanaScale}{}{ для \grafanaScale} и сбор диагностических данных.
+\end{itemize}
+
+\section*{Проекты}
+\textbf{Крестики-нолики по сети} \quad|\quad C++ / WinSock\\
+Реализовал консольную игру 3$\times$3 в клиент-серверном режиме: обмен игровым полем и проверка победных комбинаций. В репозитории опубликована Windows-сборка.\ifdefempty{\gameTest}{}{ Проверка: \gameTest.}\\
+\href{https://github.com/TraYmaK/ticTacToe}{GitHub: github.com/TraYmaK/ticTacToe}
+
+\vspace{3pt}
+\textbf{TechInterview} \quad|\quad командный учебный проект, 3 участника\\
+Концепция платформы для подготовки к техническим собеседованиям: функции, MVP и требования. Результат — проектная презентация, не работающий продукт.\\
+\url{https://github.com/TraYmaK/student/blob/main/sem4/course%20work/TechInterview_model_preview.pdf}
+
+\section*{Навыки}
+\textbf{Программирование:} C++\ifdefempty{\verifiedLanguages}{}{, \verifiedLanguages}\\
+\textbf{Платформы и системы:} OpenWRT, Linux\\
+\textbf{Инструменты:} WinSock, Grafana, Sentry, Git
+
+\section*{Языки}
+Русский --- родной%
+\ifdefempty{\englishLevel}{}{;\ English --- \englishLevel}%
+\ifdefempty{\polishLevel}{}{;\ Polish --- \polishLevel}
+
+\section*{Образование}
+\textbf{Белорусский государственный университет информатики и радиоэлектроники (БГУИР)}\\
+Факультет информационных технологий и управления\\
+Специальность: Искусственный интеллект \quad|\quad 2024--2028
+
+\end{document}
