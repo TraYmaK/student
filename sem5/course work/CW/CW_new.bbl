@@ -1,4 +1,4 @@
-\begin{thebibliography}{1}
+\begin{thebibliography}{10}
 \def\selectlanguageifdefined#1{
 \expandafter\ifx\csname date#1\endcsname\relax
 \else\language\csname l@#1\endcsname\fi}
@@ -70,5 +70,22 @@
 \newblock 2009. ---
 \newblock Vol.~3, no.~4. ---
 \newblock Pp.~333--389.
+
+\bibitem{sqlite_docs}
+\selectlanguageifdefined{english}
+\BibEmph{{SQLite Consortium}}. {SQLite Documentation}. ---
+\newblock \url{https://www.sqlite.org/docs.html}. ---
+\newblock 2026. ---
+\newblock Date of access: 07.12.2026.
+
+\bibitem{miniLM_model_card}
+\selectlanguageifdefined{english}
+\BibEmph{{Sentence Transformers}}. {paraphrase-multilingual-MiniLM-L12-v2:
+  Model Card}. ---
+\newblock
+  \url{https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2}.
+  ---
+\newblock 2026. ---
+\newblock Date of access: 07.12.2026.
 
 \end{thebibliography}

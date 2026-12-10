@@ -106,29 +106,57 @@
 \def\@LN@column{1}
 \@writefile{toc}{\contentsline {subsection}{\numberline {2.6}Выводы}{29}{subsection.0.2.6}\protected@file@percent }
 \newlabel{subsec:design-conclusions}{{2.6}{29}{Выводы}{subsection.0.2.6}{}}
+\citation{sqlite_docs}
+\citation{reimers2019sbert}
 \def\@LN@column{1}
 \@writefile{toc}{\contentsline {section}{\numberline {3}Реализация, тестирование и демонстрация решателя задач}{30}{section.0.3}\protected@file@percent }
 \newlabel{sec:development}{{3}{30}{Реализация, тестирование и демонстрация решателя задач}{section.0.3}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {3.1}Выбор средств и технологий реализации}{30}{subsection.0.3.1}\protected@file@percent }
 \newlabel{subsec:dev-tools}{{3.1}{30}{Выбор средств и технологий реализации}{subsection.0.3.1}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {3.2}Структура программной реализации}{30}{subsection.0.3.2}\protected@file@percent }
-\newlabel{subsec:dev-structure}{{3.2}{30}{Структура программной реализации}{subsection.0.3.2}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {3.3}Реализация взаимодействия с базой знаний}{30}{subsection.0.3.3}\protected@file@percent }
-\newlabel{subsec:dev-kb}{{3.3}{30}{Реализация взаимодействия с базой знаний}{subsection.0.3.3}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {3.4}Реализация алгоритмов решения задач}{30}{subsection.0.3.4}\protected@file@percent }
-\newlabel{subsec:dev-algorithms}{{3.4}{30}{Реализация алгоритмов решения задач}{subsection.0.3.4}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {3.5}Тестирование сценариев работы решателя задач}{30}{subsection.0.3.5}\protected@file@percent }
-\newlabel{subsec:dev-testing}{{3.5}{30}{Тестирование сценариев работы решателя задач}{subsection.0.3.5}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {3.6}Оценка качества и эффективности реализации}{30}{subsection.0.3.6}\protected@file@percent }
-\newlabel{subsec:dev-quality}{{3.6}{30}{Оценка качества и эффективности реализации}{subsection.0.3.6}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {3.7}Демонстрация работы решателя задач}{30}{subsection.0.3.7}\protected@file@percent }
-\newlabel{subsec:dev-demo}{{3.7}{30}{Демонстрация работы решателя задач}{subsection.0.3.7}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {3.8}Анализ ограничений и направления развития}{30}{subsection.0.3.8}\protected@file@percent }
-\newlabel{subsec:dev-limitations}{{3.8}{30}{Анализ ограничений и направления развития}{subsection.0.3.8}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {3.9}Выводы}{30}{subsection.0.3.9}\protected@file@percent }
-\newlabel{subsec:dev-conclusions}{{3.9}{30}{Выводы}{subsection.0.3.9}{}}
 \def\@LN@column{1}
-\@writefile{toc}{\contentsline {section}{Заключение}{31}{section*.13}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.2}Структура программной реализации}{31}{subsection.0.3.2}\protected@file@percent }
+\newlabel{subsec:dev-structure}{{3.2}{31}{Структура программной реализации}{subsection.0.3.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.3}Реализация взаимодействия с базой знаний}{31}{subsection.0.3.3}\protected@file@percent }
+\newlabel{subsec:dev-kb}{{3.3}{31}{Реализация взаимодействия с базой знаний}{subsection.0.3.3}{}}
+\def\@LN@column{1}
+\@writefile{lof}{\contentsline {figure}{\numberline {3.1}{\ignorespaces Логическая схема SQLite-хранилища и потребители его данных}}{32}{figure.caption.13}\protected@file@percent }
+\newlabel{fig:vector-sqlite-schema}{{3.1}{32}{Логическая схема SQLite-хранилища и потребители его данных}{figure.caption.13}{}}
+\def\@LN@column{1}
+\@writefile{lof}{\contentsline {figure}{\numberline {3.2}{\ignorespaces Построение производного векторного индекса из карточек базы знаний}}{33}{figure.caption.14}\protected@file@percent }
+\newlabel{fig:vector-index-build}{{3.2}{33}{Построение производного векторного индекса из карточек базы знаний}{figure.caption.14}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.4}Реализация алгоритмов решения задач}{33}{subsection.0.3.4}\protected@file@percent }
+\newlabel{subsec:dev-algorithms}{{3.4}{33}{Реализация алгоритмов решения задач}{subsection.0.3.4}{}}
+\citation{miniLM_model_card}
+\citation{manning2008ir}
+\@writefile{lof}{\contentsline {figure}{\numberline {3.3}{\ignorespaces Проверка изменений и инкрементальное обновление векторного индекса}}{34}{figure.caption.16}\protected@file@percent }
+\newlabel{fig:vector-index-refresh}{{3.3}{34}{Проверка изменений и инкрементальное обновление векторного индекса}{figure.caption.16}{}}
+\def\@LN@column{1}
+\newlabel{eq:dev-cosine}{{3.1}{34}{Поиск фрагментов}{equation.0.3.1}{}}
+\def\@LN@column{1}
+\newlabel{eq:dev-hybrid}{{3.2}{35}{Поиск фрагментов}{equation.0.3.2}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {3.4}{\ignorespaces Получение и ранжирование фрагментов по пользовательскому запросу}}{35}{figure.caption.18}\protected@file@percent }
+\newlabel{fig:vector-search}{{3.4}{35}{Получение и ранжирование фрагментов по пользовательскому запросу}{figure.caption.18}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.5}Тестирование сценариев работы решателя задач}{35}{subsection.0.3.5}\protected@file@percent }
+\newlabel{subsec:dev-testing}{{3.5}{35}{Тестирование сценариев работы решателя задач}{subsection.0.3.5}{}}
+\def\@LN@column{1}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.6}Оценка качества и эффективности реализации}{36}{subsection.0.3.6}\protected@file@percent }
+\newlabel{subsec:dev-quality}{{3.6}{36}{Оценка качества и эффективности реализации}{subsection.0.3.6}{}}
+\def\@LN@column{1}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.7}Демонстрация работы решателя задач}{37}{subsection.0.3.7}\protected@file@percent }
+\newlabel{subsec:dev-demo}{{3.7}{37}{Демонстрация работы решателя задач}{subsection.0.3.7}{}}
+\def\@LN@column{1}
+\@writefile{lof}{\contentsline {figure}{\numberline {3.5}{\ignorespaces Проверка параметров векторного индекса и результатов поиска по предметной области CS}}{38}{figure.caption.19}\protected@file@percent }
+\newlabel{fig:vector-cli-demo}{{3.5}{38}{Проверка параметров векторного индекса и результатов поиска по предметной области CS}{figure.caption.19}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.8}Анализ ограничений и направления развития}{38}{subsection.0.3.8}\protected@file@percent }
+\newlabel{subsec:dev-limitations}{{3.8}{38}{Анализ ограничений и направления развития}{subsection.0.3.8}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {3.6}{\ignorespaces Ответ веб-MVP на вопрос о коллизиях в хеш-таблице со ссылкой на карточку \texttt  {CS-CONCEPT-039}}}{39}{figure.caption.20}\protected@file@percent }
+\newlabel{fig:vector-web-demo}{{3.6}{39}{Ответ веб-MVP на вопрос о коллизиях в хеш-таблице со ссылкой на карточку \texttt {CS-CONCEPT-039}}{figure.caption.20}{}}
+\def\@LN@column{1}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.9}Выводы}{39}{subsection.0.3.9}\protected@file@percent }
+\newlabel{subsec:dev-conclusions}{{3.9}{39}{Выводы}{subsection.0.3.9}{}}
+\def\@LN@column{1}
+\def\@LN@column{1}
+\@writefile{toc}{\contentsline {section}{Заключение}{41}{section*.21}\protected@file@percent }
 \bibstyle{biblio/belarus-specific-utf8gost780u}
 \bibdata{biblio/example}
 \bibcite{zotov2025}{{1}{}{{}}{{}}}
@@ -139,13 +167,15 @@
 \bibcite{reimers2019sbert}{{6}{}{{}}{{}}}
 \bibcite{sedgewick2011algorithms}{{7}{}{{}}{{}}}
 \bibcite{robertson2009bm25}{{8}{}{{}}{{}}}
+\bibcite{sqlite_docs}{{9}{}{{}}{{}}}
+\bibcite{miniLM_model_card}{{10}{}{{}}{{}}}
 \providecommand\NAT@force@numbers{}\NAT@force@numbers
 \expandafter\ifx\csname c@section@totc\endcsname\relax\newcounter{section@totc}\fi\setcounter{section@totc}{3}
-\gdef\totfig{5}\gdef\tottab{0}\gdef\totref{8}\gdef\toteq{3}
+\gdef\totfig{11}\gdef\tottab{0}\gdef\totref{10}\gdef\toteq{5}
 \def\@LN@column{1}
-\@writefile{toc}{\contentsline {section}{Cписок использованных источников}{32}{section*.15}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{Cписок использованных источников}{42}{section*.23}\protected@file@percent }
 \xdef \mintedoldcachechecksum{\detokenize{\minted@cachechecksum }}
-\newlabel{LastPage}{{3.9}{32}{Заключение}{page.32}{}}
-\gdef\lastpage@lastpage{32}
-\gdef\lastpage@lastpageHy{32}
-\gdef \@abspage@last{33}
+\newlabel{LastPage}{{3.9}{42}{Заключение}{page.42}{}}
+\gdef\lastpage@lastpage{42}
+\gdef\lastpage@lastpageHy{42}
+\gdef \@abspage@last{43}

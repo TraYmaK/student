@@ -26,13 +26,13 @@
 \contentsline {subsection}{\numberline {2.6}Выводы}{29}{subsection.0.2.6}%
 \contentsline {section}{\numberline {3}Реализация, тестирование и демонстрация решателя задач}{30}{section.0.3}%
 \contentsline {subsection}{\numberline {3.1}Выбор средств и технологий реализации}{30}{subsection.0.3.1}%
-\contentsline {subsection}{\numberline {3.2}Структура программной реализации}{30}{subsection.0.3.2}%
-\contentsline {subsection}{\numberline {3.3}Реализация взаимодействия с базой знаний}{30}{subsection.0.3.3}%
-\contentsline {subsection}{\numberline {3.4}Реализация алгоритмов решения задач}{30}{subsection.0.3.4}%
-\contentsline {subsection}{\numberline {3.5}Тестирование сценариев работы решателя задач}{30}{subsection.0.3.5}%
-\contentsline {subsection}{\numberline {3.6}Оценка качества и эффективности реализации}{30}{subsection.0.3.6}%
-\contentsline {subsection}{\numberline {3.7}Демонстрация работы решателя задач}{30}{subsection.0.3.7}%
-\contentsline {subsection}{\numberline {3.8}Анализ ограничений и направления развития}{30}{subsection.0.3.8}%
-\contentsline {subsection}{\numberline {3.9}Выводы}{30}{subsection.0.3.9}%
-\contentsline {section}{Заключение}{31}{section*.13}%
-\contentsline {section}{Cписок использованных источников}{32}{section*.15}%
+\contentsline {subsection}{\numberline {3.2}Структура программной реализации}{31}{subsection.0.3.2}%
+\contentsline {subsection}{\numberline {3.3}Реализация взаимодействия с базой знаний}{31}{subsection.0.3.3}%
+\contentsline {subsection}{\numberline {3.4}Реализация алгоритмов решения задач}{33}{subsection.0.3.4}%
+\contentsline {subsection}{\numberline {3.5}Тестирование сценариев работы решателя задач}{35}{subsection.0.3.5}%
+\contentsline {subsection}{\numberline {3.6}Оценка качества и эффективности реализации}{36}{subsection.0.3.6}%
+\contentsline {subsection}{\numberline {3.7}Демонстрация работы решателя задач}{37}{subsection.0.3.7}%
+\contentsline {subsection}{\numberline {3.8}Анализ ограничений и направления развития}{38}{subsection.0.3.8}%
+\contentsline {subsection}{\numberline {3.9}Выводы}{39}{subsection.0.3.9}%
+\contentsline {section}{Заключение}{41}{section*.21}%
+\contentsline {section}{Cписок использованных источников}{42}{section*.23}%
