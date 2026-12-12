@@ -66,7 +66,36 @@ B(x)~>C(y)
         }
         self.assertEqual(contents, expected)
 
-    def test_control_question_1_normal_antecedent_subnormal_result(self):
+    def test_control_question_1_normal_both_subnormal_result(self):
+        text = """A={<x1, 0.5>, <x2, 1>}
+B={<y1, 0.4>, <y2, 1>}
+C={<x1, 0.3>, <x2, 0.2>}
+
+A(x)~>B(y)
+"""
+        result = run_kb(text)
+        # result[0] — вывод из A (совпадает с B), result[1] — вывод из C.
+        self.assertEqual(max(degrees(result[0])), 1.0)
+        # A и B нормальные, A' = C субнормальное.
+        self.assertLess(max(degrees(result[1])), 1.0)
+        self.assertEqual(
+            str(result[1].result), "{<y1, 0.2>, <y2, 0.3>}"
+        )
+
+        # Если A' нормальное, то и B' нормальное.
+        text2 = """A={<x1, 0.5>, <x2, 1>}
+B={<y1, 0.4>, <y2, 1>}
+C={<x1, 1>, <x2, 0.2>}
+
+A(x)~>B(y)
+"""
+        result2 = run_kb(text2)
+        self.assertEqual(max(degrees(result2[1])), 1.0)
+        self.assertEqual(
+            str(result2[1].result), "{<y1, 0.9>, <y2, 1.0>}"
+        )
+
+    def test_report_example_subnormal_to_normal(self):
         text = """A={<x1, 0.4>, <x2, 0.2>, <x3, 0.1>}
 B={<x1, 0.3>, <x2, 0.4>, <x3, 0.7>}
 C={<x1, 0.1>, <x2, 0.9>, <x3, 1>}

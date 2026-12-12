@@ -3,33 +3,16 @@
   <component name="ChangeListManager">
     <list default="true" id="803773bf-ed5f-4f9b-8757-4221aaa90ca7" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/../../../ostis/ostis-example-app" beforeDir="false" afterPath="$PROJECT_DIR$/../../../ostis/ostis-example-app" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../../course work/example.pdf" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/../../pbz/lab1/1.15.sql" beforeDir="false" afterPath="$PROJECT_DIR$/../../pbz/lab1/1.15.sql" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../../pbz/lab1/1.17.sql" beforeDir="false" afterPath="$PROJECT_DIR$/../../pbz/lab1/1.17.sql" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../../pbz/lab1/1.19.sql" beforeDir="false" afterPath="$PROJECT_DIR$/../../pbz/lab1/1.19.sql" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../../pbz/lab1/1.26.sql" beforeDir="false" afterPath="$PROJECT_DIR$/../../pbz/lab1/1.26.sql" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../../pbz/lab1/1.8.sql" beforeDir="false" afterPath="$PROJECT_DIR$/../../pbz/lab1/1.8.sql" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../../pbz/lab1/1.9.sql" beforeDir="false" afterPath="$PROJECT_DIR$/../../pbz/lab1/1.9.sql" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../../pbz/lab1/example.pdf" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/../../pbz/lab1/lab1.pdf" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/../../pbz/lab1/report.pdf" beforeDir="false" afterPath="$PROJECT_DIR$/../../pbz/lab1/report.pdf" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../../pbz/lab1/report.tex" beforeDir="false" afterPath="$PROJECT_DIR$/../../pbz/lab1/report.tex" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../../pbz/lab3/report.aux" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/../../pbz/lab3/report.log" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/../../pbz/lab3/report.out" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/../../pbz/lab3/report.pdf" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/../../pbz/lab3/report.tex" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/../../pbz/lab3/report.toc" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/../../statoiv/lab1/guide.md" beforeDir="false" afterPath="$PROJECT_DIR$/../../statoiv/lab1/guide.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../../statoiv/lab1/lab1.ipynb" beforeDir="false" afterPath="$PROJECT_DIR$/../../statoiv/lab1/lab1.ipynb" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../../statoiv/lab1/lab1.py" beforeDir="false" afterPath="$PROJECT_DIR$/../../statoiv/lab1/lab1.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../../statoiv/lab1/law_of_large_numbers.png" beforeDir="false" afterPath="$PROJECT_DIR$/../../statoiv/lab1/law_of_large_numbers.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../../statoiv/lab1/report.pdf" beforeDir="false" afterPath="$PROJECT_DIR$/../../statoiv/lab1/report.pdf" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../../statoiv/lab1/report.tex" beforeDir="false" afterPath="$PROJECT_DIR$/../../statoiv/lab1/report.tex" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../../statoiv/lab1/КАК_ЗАПУСТИТЬ.md" beforeDir="false" afterPath="$PROJECT_DIR$/../../statoiv/lab1/КАК_ЗАПУСТИТЬ.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../../statoiv/lab2/install.log" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/../../statoiv/lab2/lab2.html" beforeDir="false" afterPath="$PROJECT_DIR$/../../statoiv/lab2/lab2.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../../statoiv/lab2/lab2.ipynb" beforeDir="false" afterPath="$PROJECT_DIR$/../../statoiv/lab2/lab2.ipynb" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../lois/lab1/example/lab1_ex.pdf" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../lois/lab1/fuzzy_input.txt" beforeDir="false" afterPath="$PROJECT_DIR$/../../lois/lab1/fuzzy_input.txt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../lois/lab1/telegram-cloud-photo-size-2-5242688419148800800-w.jpg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../lois/lab1/telegram-cloud-photo-size-2-5242688419148800801-w.jpg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../lois/lab1/telegram-cloud-photo-size-2-5242688419148800802-w.jpg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../lois/lab1/telegram-cloud-photo-size-2-5242688419148800803-w.jpg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../lois/lab1/test_lab1.py" beforeDir="false" afterPath="$PROJECT_DIR$/../../lois/lab1/test_lab1.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/report.pdf" beforeDir="false" afterPath="$PROJECT_DIR$/report.pdf" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/report.tex" beforeDir="false" afterPath="$PROJECT_DIR$/report.tex" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />

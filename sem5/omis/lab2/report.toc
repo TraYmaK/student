@@ -1,0 +1,23 @@
+\babel@toc {russian}{}\relax 
+\babel@toc {russian}{}\relax 
+\contentsline {section}{\numberline {1}Исходные материалы и исходный код}{2}{section.1}%
+\contentsline {section}{\numberline {2}Цель и задание}{2}{section.2}%
+\contentsline {section}{\numberline {3}Анализ предметной области}{3}{section.3}%
+\contentsline {subsection}{\numberline {3.1}Роли и функции}{3}{subsection.3.1}%
+\contentsline {subsection}{\numberline {3.2}Основные сценарии}{3}{subsection.3.2}%
+\contentsline {section}{\numberline {4}Ошибки исходной объектной модели}{4}{section.4}%
+\contentsline {section}{\numberline {5}Архитектура и модель данных}{5}{section.5}%
+\contentsline {subsection}{\numberline {5.1}Технологический стек}{5}{subsection.5.1}%
+\contentsline {subsection}{\numberline {5.2}Сущности и связи}{5}{subsection.5.2}%
+\contentsline {subsection}{\numberline {5.3}Организация приложения}{6}{subsection.5.3}%
+\contentsline {subsection}{\numberline {5.4}Соответствие классов UML и реализации}{7}{subsection.5.4}%
+\contentsline {section}{\numberline {6}Реализация функциональности}{8}{section.6}%
+\contentsline {subsection}{\numberline {6.1}Бронирование и платёж}{8}{subsection.6.1}%
+\contentsline {subsection}{\numberline {6.2}Расчёт тарифов}{8}{subsection.6.2}%
+\contentsline {subsection}{\numberline {6.3}Контроль доступа и парковочные сессии}{9}{subsection.6.3}%
+\contentsline {subsection}{\numberline {6.4}Направления развития}{9}{subsection.6.4}%
+\contentsline {section}{\numberline {7}Проверка и результаты}{9}{section.7}%
+\contentsline {section}{\numberline {8}Ограничения демонстрационной реализации}{11}{section.8}%
+\contentsline {section}{\numberline {9}Запуск и демонстрационные данные}{11}{section.9}%
+\contentsline {section}{\numberline {10}Заключение}{12}{section.10}%
+\contentsline {section}{\numberline {A}Интерфейс разработанной системы}{12}{appendix.A}%
